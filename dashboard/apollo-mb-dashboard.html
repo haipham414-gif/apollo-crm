@@ -24,6 +24,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--fb);overflow-x:clip}
 button,select,input{font:inherit;color:inherit}
@@ -36,6 +37,7 @@ h1,h2,h3{font-family:var(--ft);letter-spacing:-.02em;line-height:1.1;margin:0}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .top select,.top .btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;min-height:40px;padding:6px 12px}
 .top select option{color:#14161a}
+.top .seg{border-color:rgba(255,255,255,.4)}.top .seg button{color:#fff}.top .seg button[aria-pressed=true]{background:#fff;color:#0b5d63}
 .btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--axis);background:var(--bg);cursor:pointer;font-weight:500}
 .btn:hover{border-color:var(--teal)}
 .btn.pri{background:var(--teal);color:#fff;border-color:var(--teal)}
@@ -164,13 +166,13 @@ details.how li{margin:4px 0}
  <div class="wrap">
   <h1 id="title">Dashboard kinh doanh Apollo Silicone Miền Bắc</h1>
   <div class="meta">
-   <div class="ctl"><label for="selMonth" class="sr">Tháng</label><select id="selMonth" aria-label="Chọn tháng"></select></div>
+   <div class="ctl"><div class="seg hseg" role="group" aria-label="Kỳ xem"><button type="button" data-pt="M" aria-pressed="true">Tháng</button><button type="button" data-pt="Y" aria-pressed="false">Cả năm</button></div><label for="selPeriod" class="sr">Chọn kỳ</label><select id="selPeriod"></select></div>
    <span id="metaCut"></span><span id="metaWD"></span>
   </div>
   <div class="src" id="srcBar">
    <span class="chip none" id="srcChip"><i></i><span>Chưa có dữ liệu</span></span>
    <span id="srcText"></span>
-   <span class="ctl"><button class="btn" id="btnDrive" type="button">Tải lại từ Google Drive</button><button class="btn" id="btnFile" type="button">Nạp file Excel</button><input id="fileIn" type="file" accept=".xlsx,.xlsm,.xls" multiple hidden></span>
+   <span class="ctl"><button class="btn" id="btnDrive" type="button">Làm mới từ Drive</button><button class="btn" id="btnFile" type="button">Nạp file Excel</button><input id="fileIn" type="file" accept=".xlsx,.xlsm,.xls" multiple hidden></span>
   </div>
   <div class="prog" id="prog" hidden><i></i></div>
   <div id="msg"></div>
@@ -189,15 +191,15 @@ details.how li{margin:4px 0}
   <section class="view" id="v-tong-quan">
    <div class="grid">
     <div class="card fill"><h2 id="paceTitle">Nhịp lũy kế trong tháng</h2><p class="note" id="paceNote"></p><div class="fig" id="figPace"><svg role="img" aria-label="Biểu đồ lũy kế thùng theo ngày"></svg></div>
-     <div class="legend"><span><i class="lk"></i>Thực tế lũy kế</span><span><i class="lk exp"></i>Kỳ vọng theo ngày làm việc</span><span><i class="lk tg"></i>Target tháng</span><span><i class="lk fc"></i>Dự báo theo nhịp hiện tại</span></div></div>
-    <div class="card"><h3>Nhịp ngày làm việc (T2–T7)</h3><dl class="stats" id="paceStats"></dl><h3 style="margin-top:18px">Hàng DOW (thẻ riêng)</h3><div id="dowBox"></div></div>
+     <div class="legend" id="paceLegend"><span><i class="lk"></i>Thực tế lũy kế</span><span><i class="lk exp"></i>Kỳ vọng theo ngày làm việc</span><span><i class="lk tg"></i>Target tháng</span><span><i class="lk fc"></i>Dự báo theo nhịp hiện tại</span></div></div>
+    <div class="card"><h3 id="statTitle">Nhịp ngày làm việc (T2–T7)</h3><dl class="stats" id="paceStats"></dl><h3 style="margin-top:18px">Hàng DOW (thẻ riêng)</h3><div id="dowBox"></div></div>
    </div>
-   <div class="card"><h2>Kết quả theo nhóm hàng</h2><p class="note">Đơn vị thùng. Fighting = Aposil + Alusil + Alusil Plus N5, hiển thị riêng, không cộng vào tổng.</p><div class="scroll"><table id="tblGroups"></table></div></div>
-   <div class="card"><div class="head"><div><h2 id="trendTitle">Xu hướng</h2><p class="note" id="trendNote"></p></div><div class="seg" role="group" aria-label="Kiểu xu hướng"><button type="button" data-trend="week" aria-pressed="true">Theo tuần</button><button type="button" data-trend="month" aria-pressed="false">Theo tháng</button></div></div><div class="fig short" id="figTrend"><svg role="img" aria-label="Biểu đồ xu hướng"></svg></div><div class="legend"><span><i class="sw" style="background:var(--teal)"></i>Thực tế (thùng)</span><span><i class="lk tg"></i>Target</span></div></div>
+   <div class="card"><h2>Kết quả theo nhóm hàng</h2><p class="note" id="grpNote"></p><div class="scroll"><table id="tblGroups"></table></div></div>
+   <div class="card"><div class="head"><div><h2 id="trendTitle">Xu hướng</h2><p class="note" id="trendNote"></p></div><div class="seg" id="trendSeg" role="group" aria-label="Kiểu xu hướng"><button type="button" data-trend="week" aria-pressed="true">Theo tuần</button><button type="button" data-trend="month" aria-pressed="false">Theo tháng</button></div></div><div class="fig short" id="figTrend"><svg role="img" aria-label="Biểu đồ xu hướng"></svg></div><div class="legend" id="trendLegend"></div></div>
   </section>
   <section class="view" id="v-team">
    <div class="grid half">
-    <div class="card"><h2>Xếp hạng team theo % hoàn thành</h2><p class="note">Thanh là thực tế, vạch đen là target. Đơn vị thùng, 10 nhóm hàng.</p><div id="teamRank"></div></div>
+    <div class="card"><h2>Xếp hạng team theo % hoàn thành</h2><p class="note" id="rankNote"></p><div id="teamRank"></div></div>
     <div class="card"><h2>So sánh team theo nhóm hàng chính</h2><p class="note">% hoàn thành của từng team ở các nhóm có target lớn.</p><div class="fig short" id="figTeam"><svg role="img" aria-label="So sánh team"></svg></div><div class="legend" id="teamLegend"></div></div>
    </div>
    <div class="card"><h2>Ma trận team × nhóm hàng</h2><p class="note">Mỗi ô: % hoàn thành, dưới là thực tế / target (thùng).</p><div class="scroll"><table class="sticky" id="tblTeam"></table></div></div>
@@ -225,13 +227,15 @@ details.how li{margin:4px 0}
    <li>Target = file DSMT của tháng (bản sửa gần nhất): NVKD và team lấy từ sheet Miền Bắc, team của NVKD và target khách hàng lấy từ sheet Chi tiết MB.</li>
    <li>Ngày làm việc: Thứ 2 đến Thứ 7. Kỳ vọng tới hôm nay = target × ngày làm việc đã qua / tổng ngày làm việc. Tuần: ngày 1–7, 8–14, 15–21, 22 đến hết tháng.</li>
    <li>Bất thường: % hoàn thành ≥ 130% mức kỳ vọng (vượt) hoặc ≤ 60% mức kỳ vọng (hụt), chênh lệch tối thiểu 20 thùng.</li>
+   <li>Chế độ Cả năm: thực tế cộng mọi tháng có dữ liệu; % hoàn thành chỉ so trên các tháng có file DSMT (tháng đang chạy tính target theo ngày làm việc đã qua). Team của NVKD lấy theo DSMT mới nhất.</li>
+   <li>Lưu dữ liệu: khi mở trong Claude, dữ liệu đã nạp được lưu trong artifact (ai được chia sẻ artifact đều xem được số liệu). Mỗi lần mở, trang kiểm tra Google Drive và chỉ tải file mới hoặc vừa sửa.</li>
    <li>Khi nhiều file cùng chứa một tháng, dashboard dùng file có ngày dữ liệu mới nhất cho tháng đó (ví dụ T1–T10 từ Bảng kê FULL, T11 từ Bảng kê tuần).</li>
   </ul></details>
  </main>
 </div>
 <section class="wrap empty" id="empty">
- <div class="drop"><h2>Nạp dữ liệu để bắt đầu</h2><p id="emptyMsg">Đang tìm file Bảng kê và DSMT trên Google Drive…</p>
-  <p>Hoặc kéo-thả các file <b>BẢNG KÊ</b> (.xlsx) và <b>DSMT</b> (.xlsx) vào trang này.</p>
+ <div class="drop"><h2>Nạp dữ liệu để bắt đầu</h2><p id="emptyMsg">Đang mở dữ liệu đã lưu…</p>
+  <p>Hoặc kéo-thả các file <b>BẢNG KÊ</b> (.xlsx) và <b>DSMT</b> (.xlsx) vào trang này. Chỉ cần nạp 1 lần: dữ liệu được lưu lại cho lần mở sau.</p>
   <button class="btn pri" type="button" id="btnFile2">Chọn file Excel</button></div>
 </section>
 <div id="dz">Thả file Bảng kê / DSMT vào đây</div>
@@ -356,42 +360,52 @@ function pick(m,f){let b=null;for(const s of S.src){if(s.kind!=='sales')continue
 function teamT(m){if(S.tg[m])return S.tg[m];const ks=Object.keys(S.tg).map(Number).sort((a,b)=>a-b);let p=null;for(const k of ks)if(k<=m)p=k;if(p==null&&ks.length)p=ks[0];return p==null?null:S.tg[p]}
 
 /* ---------- tính toán ---------- */
+Object.assign(S,{pt:'M',year:null,seen:{},dbIdx:{}});
+try{const v=localStorage.getItem('apollo-mb-pt');if(v==='Y'||v==='M')S.pt=v}catch(e){}
+const rl=ms=>{if(!ms.length)return'–';const o=[];let a=ms[0],b=ms[0];const push=()=>o.push(a===b?`T${a%100}`:`T${a%100}–T${b%100}`);for(let i=1;i<ms.length;i++){if(ms[i]===b+1){b=ms[i]}else{push();a=b=ms[i]}}push();return o.join(', ')};
 function lite(m){const s=pick(m,'rows'),rows=s?s.byM.rows[m]||[]:[];const ga={},gd={};let act=0,dt=0;for(const g of G10){ga[g]=0;gd[g]=0}
  for(const r of rows){dt+=r.dt;if(r.g){ga[r.g]+=r.t;gd[r.g]+=r.dt;act+=r.t}}const T=S.tg[m];return{m,act,dt,ga,gd,tg:T?sumG(T.total):0}}
-function model(m){
- const y=Math.floor(m/100),mo=m%100,N=dim(y,mo),ss=pick(m,'rows'),rows=ss?ss.byM.rows[m]||[]:[],ds=pick(m,'dow'),dow=ds?ds.byM.dow[m]||[]:[];
- const T=S.tg[m]||null,TT=teamT(m),now=new Date(),tI=ymd(now.getFullYear(),now.getMonth()+1,now.getDate());
- let last=0;for(const r of rows)if(r.d>last)last=r.d;
- const cut=tI>ymd(y,mo,N)?N:(last?last%100:0),totWD=wdc(y,mo,1,N),elWD=wdc(y,mo,1,cut),remWD=totWD-elWD,exp=totWD?elWD/totWD:0,done=cut>=N;
- const ga={},gd={};for(const g of G10){ga[g]=0;gd[g]=0}
- let dtAll=0;const nv=new Map(),ch={},cu=new Map(),daily=new Array(N+1).fill(0),wk=[0,0,0,0];
- for(const r of rows){const day=r.d%100,w=day<=7?0:day<=14?1:day<=21?2:3;dtAll+=r.dt;
-  const nk=key(r.nv)||'_';let a=nv.get(nk);if(!a){a={name:r.nv||'(Không rõ NVKD)',g:{},t:0,dt:0};nv.set(nk,a)}a.dt+=r.dt;
-  const c=ch[r.ch]||(ch[r.ch]={t:0,dt:0});c.dt+=r.dt;
-  const ck=key(r.kh)||'_';let u=cu.get(ck);if(!u){u={k:ck,name:r.kh||'(Không rõ)',t:0,dt:0,chs:{},nvs:{}};cu.set(ck,u)}u.dt+=r.dt;u.chs[r.ch]=(u.chs[r.ch]||0)+Math.abs(r.dt)+1;if(r.nv)u.nvs[r.nv]=(u.nvs[r.nv]||0)+1;
-  if(!r.g)continue;ga[r.g]+=r.t;gd[r.g]+=r.dt;a.g[r.g]=(a.g[r.g]||0)+r.t;a.t+=r.t;c.t+=r.t;u.t+=r.t;daily[day]+=r.t;wk[w]+=r.t}
- const act=sumG(ga),gt={};for(const g of G10)gt[g]=T?T.total[g]||0:0;const tg=sumG(gt);
- for(const [k,a] of nv)if(!(T&&T.nv[k])&&Math.abs(a.t)<.5&&Math.abs(a.dt)<1000)nv.delete(k);
- const ks=new Set(nv.keys());if(T)for(const k in T.nv)ks.add(k);
- const nvl=[...ks].map(k=>{const a=nv.get(k)||{name:'',g:{},t:0,dt:0},tv=T&&T.nv[k]?T.nv[k].v:null,team=(TT&&TT.teamOf[k])||(T&&T.nv[k]&&T.nv[k].duAn?'Team Dự án':'')||'Chưa gán team';
-  return{k,name:(T&&T.nv[k]&&T.nv[k].name)||S.names[k]||a.name,team,g:a.g,t:a.t,dt:a.dt,tv,tg:tv?sumG(tv):0}});
- const tm=new Map();for(const p of nvl){let x=tm.get(p.team);if(!x){x={name:p.team,mem:[],g:{},tv:{},t:0,dt:0};tm.set(p.team,x)}x.mem.push(p);x.t+=p.t;x.dt+=p.dt;for(const g of G10){x.g[g]=(x.g[g]||0)+(p.g[g]||0);x.tv[g]=(x.tv[g]||0)+(p.tv?p.tv[g]||0:0)}}
- if(T)for(const x of tm.values()){const b=T.team[key(x.name)];if(b)for(const g of G10)x.tv[g]=b.v[g]||0}
+function model(ms,pt){
+ const isY=pt==='Y',mL=ms[ms.length-1],now=new Date(),tI=ymd(now.getFullYear(),now.getMonth()+1,now.getDate()),TT=teamT(mL);
+ const ga={},gd={},gm={},gt={};for(const g of G10){ga[g]=0;gd[g]=0;gm[g]=0;gt[g]=0}
+ const nv=new Map(),ch={},cu=new Map(),ctg={},chT={},dowNv={},dowTgNv={},per=[];let dtAll=0,dowAct=0,dowActM=0,dowTg=0;
+ const nvGet=(k,name)=>{let a=nv.get(k);if(!a){a={k,name:'',g:{},gm:{},tv:{},t:0,tm:0,dt:0,hasT:false};nv.set(k,a)}if(!a.name&&name)a.name=name;return a};
+ for(const m of ms){
+  const y=Math.floor(m/100),mo=m%100,N=dim(y,mo),ss=pick(m,'rows'),rows=ss?ss.byM.rows[m]||[]:[],ds=pick(m,'dow'),dow=ds?ds.byM.dow[m]||[]:[],T=S.tg[m]||null;
+  let last=0;for(const r of rows)if(r.d>last)last=r.d;
+  const cut=tI>ymd(y,mo,N)?N:(last?last%100:0),totWD=wdc(y,mo,1,N),elWD=wdc(y,mo,1,cut),exp=totWD?elWD/totWD:0,w=isY?exp:1;
+  const P={m,y,mo,N,cut,last,totWD,elWD,exp,done:cut>=N,T,ss,ds,act:0,actM:0,dt:0,tg:0,daily:new Array(N+1).fill(0),wk:[0,0,0,0],ga:{}};for(const g of G10)P.ga[g]=0;
+  if(T){for(const g of G10){const v=(T.total[g]||0)*w;gt[g]+=v;P.tg+=v}
+   for(const k in T.nv){const o=T.nv[k],a=nvGet(k,o.name);a.hasT=true;for(const g of G10)a.tv[g]=(a.tv[g]||0)+(o.v[g]||0)*w;if(o.v.Dow)dowTgNv[k]=(dowTgNv[k]||0)+o.v.Dow*w}
+   dowTg+=(T.total.Dow||0)*w;
+   for(const c of T.cust){const o=ctg[c.k]||(ctg[c.k]={tg:0,name:c.name});o.tg+=sumG(c.v)*w}
+   for(const c in T.ch)chT[c]=(chT[c]||0)+T.ch[c]*w}
+  for(const r of rows){const day=r.d%100,wi=day<=7?0:day<=14?1:day<=21?2:3;dtAll+=r.dt;P.dt+=r.dt;
+   const a=nvGet(key(r.nv)||'_',r.nv);a.dt+=r.dt;
+   const c=ch[r.ch]||(ch[r.ch]={t:0,tm:0,dt:0});c.dt+=r.dt;
+   const ck=key(r.kh)||'_';let u=cu.get(ck);if(!u){u={k:ck,name:r.kh||'(Không rõ)',t:0,tm:0,dt:0,chs:{},nvs:{}};cu.set(ck,u)}u.dt+=r.dt;u.chs[r.ch]=(u.chs[r.ch]||0)+Math.abs(r.dt)+1;if(r.nv)u.nvs[r.nv]=(u.nvs[r.nv]||0)+1;
+   if(!r.g)continue;
+   ga[r.g]+=r.t;gd[r.g]+=r.dt;P.ga[r.g]+=r.t;P.act+=r.t;a.g[r.g]=(a.g[r.g]||0)+r.t;a.t+=r.t;c.t+=r.t;u.t+=r.t;P.daily[day]+=r.t;P.wk[wi]+=r.t;
+   if(T){gm[r.g]+=r.t;P.actM+=r.t;a.gm[r.g]=(a.gm[r.g]||0)+r.t;a.tm+=r.t;c.tm+=r.t;u.tm+=r.t}}
+  for(const r of dow){dowAct+=r.dt;const k=key(r.nv)||'_',o=dowNv[k]||(dowNv[k]={name:S.names[k]||r.nv||'(Không rõ)',dt:0,dtm:0});o.dt+=r.dt;if(T&&T.total.Dow){o.dtm+=r.dt;dowActM+=r.dt}}
+  per.push(P)}
+ for(const k in dowTgNv)if(!dowNv[k])dowNv[k]={name:S.names[k]||k,dt:0,dtm:0};
+ const P0=per[per.length-1],act=sumG(ga),actM=sumG(gm),tg=sumG(gt);
+ for(const [k,a] of nv)if(!a.hasT&&Math.abs(a.t)<.5&&Math.abs(a.dt)<1000)nv.delete(k);
+ const Ts=[TT,...per.filter(p=>p.T).map(p=>p.T).reverse()].filter(Boolean),teamOf=k=>{for(const T of Ts){if(T.teamOf[k])return T.teamOf[k];if(T.nv[k]&&T.nv[k].duAn)return'Team Dự án'}return'Chưa gán team'};
+ const nvl=[...nv.values()].map(a=>({...a,name:S.names[a.k]||a.name||'(Không rõ NVKD)',team:teamOf(a.k),tg:sumG(a.tv)}));
+ const tm=new Map();for(const p of nvl){let x=tm.get(p.team);if(!x){x={name:p.team,mem:[],g:{},gm:{},tv:{},t:0,tm:0,dt:0};tm.set(p.team,x)}x.mem.push(p);x.t+=p.t;x.tm+=p.tm;x.dt+=p.dt;for(const g of G10){x.g[g]=(x.g[g]||0)+(p.g[g]||0);x.gm[g]=(x.gm[g]||0)+(p.gm[g]||0);x.tv[g]=(x.tv[g]||0)+(p.tv[g]||0)}}
+ if(!isY&&P0.T)for(const x of tm.values()){const b=P0.T.team[key(x.name)];if(b)for(const g of G10)x.tv[g]=b.v[g]||0}
  const teams=[...tm.values()];for(const x of teams){x.tg=sumG(x.tv);x.mem.sort((a,b)=>b.tg-a.tg||b.t-a.t)}
- const cum=[0];for(let d=1;d<=cut;d++)cum[d]=cum[d-1]+daily[d];
- const expA=[0];let w=0;for(let d=1;d<=N;d++){if(isWD(y,mo,d))w++;expA[d]=totWD?tg*w/totWD:0}
- const pace=elWD?act/elWD:0,fc=act+pace*remWD,need=remWD?Math.max(0,tg-act)/remWD:0;
- const wkWD=[[1,7],[8,14],[15,21],[22,N]].map(([a,b])=>wdc(y,mo,a,b));
- const dowNv={};let dowAct=0;for(const r of dow){dowAct+=r.dt;const k=key(r.nv)||'_';dowNv[k]=(dowNv[k]||{name:S.names[k]||r.nv||'(Không rõ)',dt:0});dowNv[k].dt+=r.dt}
- const dowTg=T?T.total.Dow||0:0,dowTgNv={};if(T)for(const k in T.nv)if(T.nv[k].v.Dow){dowTgNv[k]=T.nv[k].v.Dow;if(!dowNv[k])dowNv[k]={name:T.nv[k].name,dt:0}}
- const ctg={};if(T)for(const c of T.cust){const o=ctg[c.k]||(ctg[c.k]={tg:0,cls:c.cls,name:c.name});o.tg+=sumG(c.v)}
- const cust=[...cu.values()].map(u=>{const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1])[0];const c=top(u.chs),n=top(u.nvs);return{...u,name:ctg[u.k]&&!/^kh[aá]ch/i.test(ctg[u.k].name)?ctg[u.k].name:u.name,ch:c?c[0]:'',nv:n?n[0]:'',tg:ctg[u.k]?ctg[u.k].tg:null}});
- return{m,y,mo,N,cut,last,totWD,elWD,remWD,exp,done,ga,gd,gt,act,tg,dtAll,nvl,teams,ch,cust,cum,expA,pace,fc,need,wk,wkWD,dowAct,dowTg,dowNv,dowTgNv,T,TT,ss,ds,hasT:!!T};
+ const cust=[...cu.values()].map(u=>{const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1])[0],c=top(u.chs),n=top(u.nvs),T=ctg[u.k];return{...u,name:T&&!/^kh[aá]ch/i.test(T.name)?T.name:u.name,ch:c?c[0]:'',nv:n?n[0]:'',tg:T?T.tg:null}});
+ let mm={};if(!isY){const P=P0,cum=[0];for(let d=1;d<=P.cut;d++)cum[d]=cum[d-1]+P.daily[d];const expA=[0];let w=0;for(let d=1;d<=P.N;d++){if(isWD(P.y,P.mo,d))w++;expA[d]=P.totWD?tg*w/P.totWD:0}
+  const remWD=P.totWD-P.elWD,pace=P.elWD?act/P.elWD:0;mm={cum,expA,remWD,pace,fc:act+pace*remWD,need:remWD?Math.max(0,tg-act)/remWD:0,wkWD:[[1,7],[8,14],[15,21],[22,P.N]].map(([a,b])=>wdc(P.y,P.mo,a,b))}}
+ return{isY,ms,per,P0,m:mL,y:P0.y,mo:P0.mo,N:P0.N,cut:P0.cut,last:P0.last,totWD:P0.totWD,elWD:P0.elWD,exp:isY?1:P0.exp,done:!isY&&P0.done,ga,gd,gm,gt,act,actM,tg,dtAll,nvl,teams,ch,chT,cust,dowAct,dowActM,dowTg,dowNv,dowTgNv,tgMs:per.filter(p=>p.T).map(p=>p.m),wk:P0.wk,...mm};
 }
 function st(p,e){if(p==null||!isFinite(p))return{c:'',i:'',l:''};const r=e>0?p/e:p;return r>=1?{c:'good',i:'●',l:e<1?'Đúng nhịp':'Đạt'}:r>=.85?{c:'warn',i:'◆',l:e<1?'Sát nhịp':'Gần đạt'}:{c:'bad',i:'▼',l:e<1?'Chậm nhịp':'Chưa đạt'}}
 function flag(a,t,e){if(!t)return a>0?{c:'info',i:'◇',l:'Không có target'}:null;const x=t*(e||1),r=a/x;if(r>=1.3&&a-x>=20)return{c:'up',i:'▲',l:'Vượt bất thường'};if(r<=.6&&x-a>=20)return{c:'down',i:'▼',l:'Hụt bất thường'};return null}
 const pcH=(p,e)=>{const s=st(p,e);return`<span class="pc ${s.c}" data-i="${s.i}" title="${esc(s.l)}">${fP(p)}</span>`};
-const barH=(a,t,max)=>{const mx=max||Math.max(a,t)||1;return`<div class="bar"><i style="width:${Math.min(100,a/mx*100).toFixed(2)}%"></i>${t?`<b style="left:calc(${Math.min(100,t/mx*100).toFixed(2)}% - 1px)"></b>`:''}</div>`};
+const barH=(a,t,max)=>{const mx=max||Math.max(a,t)||1;return`<div class="bar"><i style="width:${Math.max(0,Math.min(100,a/mx*100)).toFixed(2)}%"></i>${t?`<b style="left:calc(${Math.min(100,t/mx*100).toFixed(2)}% - 1px)"></b>`:''}</div>`};
 function cellH(a,t,e){if(!t&&!a)return'<div class="cell"><small>–</small></div>';const p=t?a/t:null,s=st(p,e);return`<div class="cell ${t?s.c:''}" title="${esc(s.l)}"><span class="p">${t?fP(p):'–'}</span><small>${fN(a)} / ${t?fN(t):'–'}</small></div>`}
 function niceTicks(max,n){const raw=max/n,p=10**Math.floor(Math.log10(raw||1)),step=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=raw)||p*10,top=Math.ceil(max/step)*step,arr=[];for(let v=0;v<=top+1e-9;v+=step)arr.push(v);return{top:top||1,arr}}
 
@@ -408,7 +422,7 @@ function paceFig(M){return(W,H)=>{
  if(M.tg){o+=`<path d="${M.expA.map((v,d)=>(d?'L':'M')+X(d).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" fill="none" stroke="var(--ink2)" stroke-width="1.5"/>`;
   o+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(M.tg)}" y2="${Y(M.tg)}" stroke="var(--ink)" stroke-width="2"/>`}
  const pts=cum.map((v,d)=>`${X(d).toFixed(1)} ${Y(v).toFixed(1)}`);
- if(cum.length>1){o+=`<path d="M${X(0)} ${Y(0)}L${pts.join('L')}L${X(cum.length-1)} ${Y(0)}Z" fill="var(--wash)"/><path d="M${pts.join('L')}" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`}
+ if(cum.length>1)o+=`<path d="M${X(0)} ${Y(0)}L${pts.join('L')}L${X(cum.length-1)} ${Y(0)}Z" fill="var(--wash)"/><path d="M${pts.join('L')}" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
  const lx=X(cum.length-1),ly=Y(lastV);
  if(showFc)o+=`<path d="M${lx} ${ly}L${X(N)} ${Y(M.fc)}" stroke="var(--teal)" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round" fill="none"/>`;
  if(cum.length>1)o+=`<circle cx="${lx}" cy="${ly}" r="5" fill="var(--teal)" stroke="var(--bg)" stroke-width="2"/>`;
@@ -421,27 +435,27 @@ function paceFig(M){return(W,H)=>{
    g.style.display='';ln.setAttribute('x1',X(d));ln.setAttribute('x2',X(d));c.setAttribute('cx',X(d));c.setAttribute('cy',Y(has?cum[d]:0));c.style.display=has?'':'none';
    const e=M.expA[d]||0;showTip(`<b>Ngày ${d}/${M.mo}${isWD(M.y,M.mo,d)?'':' (Chủ nhật)'}</b><br>${has?`Lũy kế: ${fN(cum[d])} thùng<br>Trong ngày: ${fN(cum[d]-cum[d-1])} thùng<br>`:'Chưa có dữ liệu<br>'}${M.tg?`Kỳ vọng: ${fN(e)} thùng${has&&e?` (${fP(cum[d]/e)})`:''}`:''}`,ev.clientX,ev.clientY)};
   ov.addEventListener('pointermove',mv);ov.addEventListener('pointerdown',mv);ov.addEventListener('pointerleave',()=>{g.style.display='none';hideTip()})}]}}
-function colFig(items){return(W,H)=>{
- const nar=W<520,ml=nar?38:50,mr=10,mt=26,mb=44,n=items.length||1,top=niceTicks(Math.max(1,...items.map(i=>Math.max(i.v,i.tg||0)))*1.1,4),Y=v=>mt+(H-mt-mb)*(1-v/top.top),band=(W-ml-mr)/n,bw=Math.min(24,band*.5);let o='';
- for(const v of top.arr)o+=`<line class="grid-l" x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end">${fK(v)}</text>`;
+function colFig(items,fmt){fmt=fmt||fK;return(W,H)=>{
+ const nar=W<520,ml=nar?38:50,mr=10,mt=26,mb=44,n=items.length||1,top=niceTicks(Math.max(1e-9,...items.map(i=>Math.max(i.v,i.tg||0)))*1.1,4),Y=v=>mt+(H-mt-mb)*(1-v/top.top),band=(W-ml-mr)/n,bw=Math.min(24,band*.5);let o='';
+ for(const v of top.arr)o+=`<line class="grid-l" x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
  o+=`<line class="base" x1="${ml}" x2="${W-mr}" y1="${Y(0)}" y2="${Y(0)}"/>`;
  items.forEach((it,i)=>{const cx=ml+band*(i+.5),x0=cx-bw/2,x1=cx+bw/2,b=Y(0),y=Y(Math.max(0,it.v)),r=Math.min(4,bw/2,b-y);
   if(b-y>0.5)o+=`<path d="M${x0} ${b}V${y+r}Q${x0} ${y} ${x0+r} ${y}H${x1-r}Q${x1} ${y} ${x1} ${y+r}V${b}Z" fill="var(--teal)"/>`;
   if(it.tg)o+=`<line x1="${x0-7}" x2="${x1+7}" y1="${Y(it.tg)}" y2="${Y(it.tg)}" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>`;
-  const ty=Math.min(y,it.tg?Y(it.tg):y)-7;if(!nar||n<=6)o+=`<text x="${cx}" y="${ty}" text-anchor="middle" class="lb">${fK(it.v)}</text>`;
+  const ty=Math.min(y,it.tg?Y(it.tg):y)-7;if(!nar||n<=6)o+=`<text x="${cx}" y="${ty}" text-anchor="middle" class="lb">${fmt(it.v)}</text>`;
   o+=`<text x="${cx}" y="${H-mb+18}" text-anchor="middle">${esc(it.label)}</text>`;if(it.tg)o+=`<text x="${cx}" y="${H-mb+34}" text-anchor="middle">${fP(it.v/it.tg)}</text>`;
   o+=`<rect x="${ml+band*i}" y="${mt}" width="${band}" height="${H-mt-mb}" fill="transparent" data-tip="${esc(it.tip)}"/>`});
  return[o]}}
+const TCOL=['var(--s1)','var(--s2)','var(--s3)','light-dark(#f2a600,#d28e05)','light-dark(#ee7fac,#e24d8b)','light-dark(#008a17,#0aac23)'];
 function teamOrder(M){return M.teams.filter(t=>t.tg>0).sort((a,b)=>(/dự án/i.test(a.name)-/dự án/i.test(b.name))||a.name.localeCompare(b.name,'vi'))}
 function teamFig(M,gs){return(W,H)=>{
  const ts=teamOrder(M),nar=W<520,ml=nar?34:42,mr=10,mt=30,mb=50,n=gs.length,band=(W-ml-mr)/n,k=ts.length||1,bw=Math.max(4,Math.min(16,(band*.8)/k-2));
- const mx=Math.max(1.2,...ts.flatMap(t=>gs.map(g=>t.tv[g]?t.g[g]/t.tv[g]:0)));const top=Math.min(3,Math.ceil(mx*5)/5),Y=v=>mt+(H-mt-mb)*(1-Math.min(v,top)/top);let o='';
+ const mx=Math.max(1.2,...ts.flatMap(t=>gs.map(g=>t.tv[g]?t.gm[g]/t.tv[g]:0)));const top=Math.min(3,Math.ceil(mx*5)/5),Y=v=>mt+(H-mt-mb)*(1-Math.min(v,top)/top);let o='';
  for(const v of[0,.5,1,1.5,2,2.5,3].filter(v=>v<=top))o+=`<line class="grid-l" x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end">${v*100}%</text>`;
  o+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(1)}" y2="${Y(1)}" stroke="var(--ink)" stroke-width="1.5"/>`;
- const cols=['var(--s1)','var(--s2)','var(--s3)','light-dark(#f2a600,#d28e05)','light-dark(#ee7fac,#e24d8b)','light-dark(#008a17,#0aac23)'];
- gs.forEach((g,i)=>{const gx=ml+band*i+(band-(bw+2)*k)/2;ts.forEach((t,j)=>{const p=t.tv[g]?t.g[g]/t.tv[g]:0,x=gx+j*(bw+2),y=Y(p),b=Y(0),r=Math.min(4,bw/2,Math.max(0,b-y));
-  if(b-y>0.5)o+=`<path d="M${x} ${b}V${y+r}Q${x} ${y} ${x+r} ${y}H${x+bw-r}Q${x+bw} ${y} ${x+bw} ${y+r}V${b}Z" fill="${cols[j%cols.length]}"/>`;
-  o+=`<rect x="${x-1}" y="${mt}" width="${bw+2}" height="${H-mt-mb}" fill="transparent" data-tip="${esc(`<b>${esc(t.name)} · ${esc(g)}</b><br>${fN(t.g[g]||0)} / ${fN(t.tv[g]||0)} thùng<br>Hoàn thành: ${fP(t.tv[g]?p:null)}`)}"/>`});
+ gs.forEach((g,i)=>{const gx=ml+band*i+(band-(bw+2)*k)/2;ts.forEach((t,j)=>{const p=t.tv[g]?(t.gm[g]||0)/t.tv[g]:0,x=gx+j*(bw+2),y=Y(p),b=Y(0),r=Math.min(4,bw/2,Math.max(0,b-y));
+  if(b-y>0.5)o+=`<path d="M${x} ${b}V${y+r}Q${x} ${y} ${x+r} ${y}H${x+bw-r}Q${x+bw} ${y} ${x+bw} ${y+r}V${b}Z" fill="${TCOL[j%TCOL.length]}"/>`;
+  o+=`<rect x="${x-1}" y="${mt}" width="${bw+2}" height="${H-mt-mb}" fill="transparent" data-tip="${esc(`<b>${esc(t.name)} · ${esc(g)}</b><br>${fN(t.gm[g]||0)} / ${fN(t.tv[g]||0)} thùng<br>Hoàn thành: ${fP(t.tv[g]?p:null)}`)}"/>`});
   o+=`<text x="${ml+band*(i+.5)}" y="${H-mb+18}" text-anchor="middle">${esc(nar?g.replace('Alusil Plus N5','Plus N5').replace('Keo Ép Góc','Ép góc'):g)}</text>`});
  return[o]}}
 
@@ -451,142 +465,210 @@ function showTip(h,x,y){tip.innerHTML=h;tip.hidden=false;const r=tip.getBounding
 function hideTip(){tip.hidden=true}
 document.addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t)showTip(t.dataset.tip,e.clientX,e.clientY)});
 document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t)showTip(t.dataset.tip,e.clientX,e.clientY);else if(!(e.target.closest&&e.target.closest('.ov')))hideTip()});
-let msgT=0;function setMsg(t,err,retry,auto){clearTimeout(msgT);const el=$('#msg');if(auto&&t)msgT=setTimeout(()=>{el.innerHTML=''},9000);el.innerHTML=t?`<div class="toast${err?' err':''}">${esc(t)}${retry?' <button class="btn" type="button" id="msgRetry">Thử lại</button>':''}</div>`:'';if(retry)$('#msgRetry').onclick=retry;const em=$('#emptyMsg');if(t)em.textContent=t}
+let msgT=0;
+function setMsg(t,err,retry,auto){clearTimeout(msgT);const el=$('#msg');if(auto&&t)msgT=setTimeout(()=>{el.innerHTML=''},9000);el.innerHTML=t?`<div class="toast${err?' err':''}">${esc(t)}${retry?' <button class="btn" type="button" id="msgRetry">Thử lại</button>':''}</div>`:'';if(retry)$('#msgRetry').onclick=()=>retry();if(t)$('#emptyMsg').textContent=t}
 function prog(p){const el=$('#prog');if(p==null){el.hidden=true;return}el.hidden=false;el.firstChild.style.width=Math.round(p*100)+'%'}
+const dmy=t=>new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'});
 
+function periodList(){const ms=months();if(S.pt==='Y'){const ys=[...new Set(ms.map(m=>Math.floor(m/100)))];if(!S.year||!ys.includes(S.year))S.year=ys[ys.length-1];return ms.filter(m=>Math.floor(m/100)===S.year)}
+ if(!S.month||!ms.includes(S.month)){const wt=ms.filter(m=>S.tg[m]);S.month=wt.length?wt[wt.length-1]:ms[ms.length-1]}return[S.month]}
 function render(){
- const ms=months();const has=ms.length>0;$('#app').hidden=!has;$('#empty').hidden=has;
+ const ms=months(),has=ms.length>0;$('#app').hidden=!has;$('#empty').hidden=has;
+ document.querySelectorAll('[data-pt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pt===S.pt));
  if(!has){S.M=null;renderSrc();return}
- if(!S.month||!ms.includes(S.month)){const wt=ms.filter(m=>S.tg[m]);S.month=wt.length?wt[wt.length-1]:ms[ms.length-1]}
- renderSrc();
- const sel=$('#selMonth');sel.innerHTML=ms.slice().reverse().map(m=>`<option value="${m}"${m===S.month?' selected':''}>Tháng ${m%100}/${Math.floor(m/100)}${S.tg[m]?'':' (chưa có target)'}</option>`).join('');
- const M=model(S.month);S.M=M;
- renderHead(M);renderKPI(M);renderView();
+ const list=periodList(),sel=$('#selPeriod');
+ if(S.pt==='Y'){const ys=[...new Set(ms.map(m=>Math.floor(m/100)))].reverse();sel.innerHTML=ys.map(y=>{const l=ms.filter(m=>Math.floor(m/100)===y);return`<option value="${y}"${y===S.year?' selected':''}>Năm ${y} (${rl(l)})</option>`}).join('')}
+ else sel.innerHTML=ms.slice().reverse().map(m=>`<option value="${m}"${m===S.month?' selected':''}>Tháng ${m%100}/${Math.floor(m/100)}${S.tg[m]?'':' (chưa có target)'}</option>`).join('');
+ const M=model(list,S.pt);S.M=M;renderSrc();renderHead(M);renderKPI(M);renderView();
 }
 function renderSrc(){
- const chip=$('#srcChip'),M=S.M;const mode=S.mode||'none';chip.className='chip '+(mode==='drive'?'':mode);
- chip.lastChild.textContent=mode==='drive'?'Google Drive':mode==='file'?'File tải lên':mode==='cache'?'Dữ liệu lưu lần trước':'Chưa có dữ liệu';
- const parts=[];if(S.month){const s=pick(S.month,'rows'),d=S.src.find(x=>x.kind==='dsmt'&&S.tg[S.month]===x.T);
-  if(s)parts.push(`Bảng kê: <b>${esc(s.name)}</b>${s.origin==='file'?' (file tải lên)':''}`);parts.push(d?`Target: <b>${esc(d.name)}</b>${d.origin==='file'?' (file tải lên)':''}`:'Target: <b>chưa có DSMT tháng này</b>')}
- if(S.loadedAt)parts.push(`cập nhật lúc <b>${new Date(S.loadedAt).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'})}</b>`);
- const n=S.src.length;if(n)parts.push(`<button class="link" type="button" id="btnFiles">${n} file đã nạp</button>`);
- $('#srcText').innerHTML=parts.join(' · ');const b=$('#btnFiles');if(b)b.onclick=()=>{const l=S.src.map(s=>`<li>${esc(s.name)} · ${s.kind==='dsmt'?'DSMT '+mLabel(s.m):'Bảng kê '+Object.keys(s.byM.rows).map(m=>mLabel(+m)).join(', ')} · ${s.origin==='drive'?'Drive':'file tải lên'}</li>`).join('');$('#msg').innerHTML=`<div class="toast"><ul class="files">${l}</ul><button class="btn" type="button" id="btnClear">Xoá dữ liệu đã nạp</button></div>`;$('#btnClear').onclick=async()=>{S.src=[];S.tg={};S.month=null;S.mode=null;S.loadedAt=null;S.M=null;await idbSet('state',null).catch(()=>{});$('#msg').innerHTML='';render()}};
+ const chip=$('#srcChip'),mode=S.mode||'none';chip.className='chip '+({drive:'',db:'',file:'file',cache:'cache'}[mode]??'none');
+ chip.lastChild.textContent={drive:'Google Drive',db:'Đã lưu trong artifact',file:'File tải lên',cache:'Lưu trên trình duyệt này'}[mode]||'Chưa có dữ liệu';
+ const parts=[],M=S.M;
+ if(M&&!M.isY){const s=pick(M.m,'rows'),d=S.src.find(x=>x.kind==='dsmt'&&S.tg[M.m]===x.T);if(s)parts.push(`Bảng kê: <b>${esc(s.name)}</b>${s.origin==='file'?' (file tải lên)':''}`);parts.push(d?`Target: <b>${esc(d.name)}</b>`:'Target: <b>chưa có DSMT tháng này</b>')}
+ else if(M){const ns=new Set(M.ms.map(m=>{const s=pick(m,'rows');return s?s.name:''}).filter(Boolean));parts.push(`Bảng kê: <b>${esc([...ns].join(', '))}</b>`);parts.push(`Target: <b>DSMT ${esc(rl(M.tgMs))}</b>`)}
+ if(S.loadedAt)parts.push(`dữ liệu cập nhật lúc <b>${dmy(S.loadedAt)}</b>`);if(S.driveAt)parts.push(`kiểm tra Drive lúc <b>${dmy(S.driveAt)}</b>`);
+ if(S.src.length)parts.push(`<button class="link" type="button" id="btnFiles">Xem dữ liệu đã lưu</button>`);
+ $('#srcText').innerHTML=parts.join(' · ');const b=$('#btnFiles');if(b)b.onclick=showFiles;
 }
+function showFiles(){const rows={},dows={};for(const s of S.src){if(s.kind!=='sales')continue;for(const m in s.byM.rows)rows[m]=s;for(const m in s.byM.dow)dows[m]=s}
+ const ms=Object.keys(rows).map(Number).sort((a,b)=>a-b);const tg=Object.keys(S.tg).map(Number).sort((a,b)=>a-b);
+ const l=ms.map(m=>`<li>${mLabel(m)}: ${esc(rows[m].name)}${dows[m]&&dows[m].name!==rows[m].name?` · DOW: ${esc(dows[m].name)}`:''}</li>`).join('')+tg.map(m=>{const d=S.src.find(x=>x.kind==='dsmt'&&x.T===S.tg[m]);return`<li>Target ${mLabel(m)}: ${esc(d?d.name:'')}</li>`}).join('');
+ $('#msg').innerHTML=`<div class="toast"><ul class="files">${l}</ul><button class="btn" type="button" id="btnClear">Xoá toàn bộ dữ liệu đã lưu</button> <button class="btn" type="button" id="btnClose">Đóng</button></div>`;
+ $('#btnClose').onclick=()=>{$('#msg').innerHTML=''};
+ $('#btnClear').onclick=async()=>{$('#btnClear').disabled=true;S.src=[];S.tg={};S.month=null;S.mode=null;S.loadedAt=null;S.seen={};S.M=null;rebuild();
+  try{await dbClear()}catch(e){}await idbSet('state',null).catch(()=>{});$('#msg').innerHTML='';render()}}
 function renderHead(M){
- const p=M.tg?M.act/M.tg:null,gap=M.tg-M.act;let t;
- if(!M.tg)t=`Tháng ${M.mo}/${M.y}: Miền Bắc bán ${fN(M.act)} thùng, chưa có target`;
+ let t;const p=M.tg?M.actM/M.tg:null,gap=M.tg-M.actM;
+ if(M.isY)t=`Năm ${M.y}: Miền Bắc bán ${fN(M.act)} thùng${M.tg?`, đạt ${fP(p)} target lũy kế ${rl(M.tgMs)}`:', chưa có target'}`;
+ else if(!M.tg)t=`Tháng ${M.mo}/${M.y}: Miền Bắc bán ${fN(M.act)} thùng, chưa có target`;
  else if(M.done)t=`Tháng ${M.mo}/${M.y}: Miền Bắc đạt ${fP(p)} target, ${gap>0?`còn thiếu ${fN(gap)} thùng`:`vượt ${fN(-gap)} thùng`}`;
  else t=`Tháng ${M.mo}/${M.y}: đạt ${fP(p)} sau ${M.elWD}/${M.totWD} ngày làm việc, dự báo cuối tháng ${fP(M.fc/M.tg)}`;
  $('#title').textContent=t;
  $('#metaCut').innerHTML=M.last?`Dữ liệu đến <b>${M.last%100}/${M.mo}/${M.y}</b>`:'Chưa có dòng bán';
- $('#metaWD').innerHTML=`Ngày làm việc <b>${M.elWD}/${M.totWD}</b>${M.done?' · tháng đã khép lại':''}`;
+ $('#metaWD').innerHTML=M.isY?`<b>${M.ms.length}</b> tháng có dữ liệu · target: <b>${esc(rl(M.tgMs))}</b>`:`Ngày làm việc <b>${M.elWD}/${M.totWD}</b>${M.done?' · tháng đã khép lại':''}`;
 }
 function tile(l,v,s,cls){return`<div class="kpi ${cls||''}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`}
 function renderKPI(M){
- const p=M.tg?M.act/M.tg:null,pr=lite(prevM(M.m)),ft=FIGHT.reduce((s,g)=>s+M.ga[g],0),fg=FIGHT.reduce((s,g)=>s+M.gt[g],0),dd=pr.dt?(M.dtAll-pr.dt)/pr.dt:null;
- const h=[tile('Hoàn thành target (thùng)',fP(p),`${fN(M.act)} / ${M.tg?fN(M.tg):'–'} thùng · ${st(p,M.exp).l||'chưa có target'}`,'hero'),
-  tile(M.tg-M.act>0?'Còn thiếu':'Vượt target',M.tg?fN(Math.abs(M.tg-M.act)):'–','thùng, 10 nhóm hàng'),
-  tile('Doanh thu',fTy(M.dtAll),dd==null?'chưa có tháng trước':`<span class="${dd>=0?'up':'dn'}">${dd>=0?'▲':'▼'} ${fP(Math.abs(dd))}</span> so với ${mLabel(pr.m)}`),
-  M.done?tile('Nhịp bình quân',fN(M.pace),'thùng / ngày làm việc'):tile('Nhịp cần đạt',fN(M.need),`thùng/ngày · hiện tại ${fN(M.pace)}`),
-  tile('Fighting',fP(fg?ft/fg:null),`${fN(ft)} / ${fg?fN(fg):'–'} thùng`),
-  tile('Hàng DOW',fP(M.dowTg?M.dowAct/M.dowTg:null),`${fTy(M.dowAct)} / ${M.dowTg?fTy(M.dowTg):'–'}`)];
+ const p=M.tg?M.actM/M.tg:null,ft=FIGHT.reduce((s,g)=>s+M.gm[g],0),fg=FIGHT.reduce((s,g)=>s+M.gt[g],0);let h;
+ if(M.isY){const best=M.per.reduce((a,b)=>b.act>a.act?b:a,M.per[0]),n=M.ms.length;
+  h=[tile('Hoàn thành target lũy kế',fP(p),`${fN(M.actM)} / ${M.tg?fN(M.tg):'–'} thùng · ${esc(rl(M.tgMs))}`,'hero'),
+   tile('Sản lượng cả năm',fN(M.act),`thùng · TB ${fN(M.act/n)}/tháng`),
+   tile('Doanh thu cả năm',fTy(M.dtAll),`TB ${fTy(M.dtAll/n)}/tháng`),
+   tile('Tháng cao nhất',`T${best.mo}`,`${fN(best.act)} thùng · ${fTy(best.dt)}`),
+   tile('Fighting lũy kế',fP(fg?ft/fg:null),`${fN(ft)} / ${fg?fN(fg):'–'} thùng`),
+   tile('Hàng DOW lũy kế',fP(M.dowTg?M.dowActM/M.dowTg:null),`${fTy(M.dowActM)} / ${M.dowTg?fTy(M.dowTg):'–'} · cả năm ${fTy(M.dowAct)}`)]}
+ else{const pr=lite(prevM(M.m)),dd=pr.dt?(M.dtAll-pr.dt)/pr.dt:null;
+  h=[tile('Hoàn thành target (thùng)',fP(p),`${fN(M.act)} / ${M.tg?fN(M.tg):'–'} thùng · ${st(p,M.exp).l||'chưa có target'}`,'hero'),
+   tile(M.tg-M.act>0?'Còn thiếu':'Vượt target',M.tg?fN(Math.abs(M.tg-M.act)):'–','thùng, 10 nhóm hàng'),
+   tile('Doanh thu',fTy(M.dtAll),dd==null?'chưa có tháng trước':`<span class="${dd>=0?'up':'dn'}">${dd>=0?'▲':'▼'} ${fP(Math.abs(dd))}</span> so với ${mLabel(pr.m)}`),
+   M.done?tile('Nhịp bình quân',fN(M.pace),'thùng / ngày làm việc'):tile('Nhịp cần đạt',fN(M.need),`thùng/ngày · hiện tại ${fN(M.pace)}`),
+   tile('Fighting',fP(fg?ft/fg:null),`${fN(ft)} / ${fg?fN(fg):'–'} thùng`),
+   tile('Hàng DOW',fP(M.dowTg?M.dowAct/M.dowTg:null),`${fTy(M.dowAct)} / ${M.dowTg?fTy(M.dowTg):'–'}`)]}
  $('#kpis').innerHTML=h.join('');
 }
 function renderView(){
- const v=S.view;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v)); document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const v=S.view;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+ document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const M=S.M;if(!M)return;({'tong-quan':vOverview,team:vTeam,nvkd:vNV,'nhom-hang':vMix,'khach-hang':vCust})[v](M);
 }
+const scopeNote=M=>M.isY?`Năm ${M.y}: % hoàn thành so trên các tháng có target (${rl(M.tgMs)})${M.per.some(p=>p.T&&!p.done)?', tháng đang chạy tính target theo ngày làm việc đã qua':''}.`:'';
 function vOverview(M){
- $('#paceTitle').textContent=M.tg?`Lũy kế ${fN(M.act)} thùng so với kỳ vọng ${fN(M.expA[M.cut]||0)} (${fP(M.expA[M.cut]?M.act/M.expA[M.cut]:null)})`:`Lũy kế ${fN(M.act)} thùng`;
- $('#paceNote').textContent=`Tháng ${M.mo}/${M.y}, tính tới ngày ${M.cut}. Cột nền xám là Chủ nhật (không tính ngày làm việc).`;
- setFig('figPace',paceFig(M));
- const gap=M.tg-M.act;
- $('#paceStats').innerHTML=[['Ngày làm việc đã qua',`${M.elWD} / ${M.totWD}`],['Nhịp hiện tại',`${fN(M.pace)} thùng/ngày`],
-  ...(M.done?[['Kết quả cuối tháng',`<span class="big">${fP(M.tg?M.act/M.tg:null)}</span>`],[gap>0?'Thiếu so với target':'Vượt target',`${fN(Math.abs(gap))} thùng`]]
-  :[['Nhịp cần đạt',`<span class="big">${fN(M.need)}</span> thùng/ngày`],['Còn lại',`${M.remWD} ngày · ${fN(Math.max(0,gap))} thùng`],['Dự báo cuối tháng',`${fN(M.fc)} (${fP(M.tg?M.fc/M.tg:null)})`]])]
-  .map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
- const dn=Object.entries(M.dowNv).sort((a,b)=>b[1].dt-a[1].dt);
- $('#dowBox').innerHTML=`<p class="note">Doanh thu sheet TTG, không cộng vào 10 nhóm. Target ${M.dowTg?fTy(M.dowTg):'chưa có'}.</p>`+(dn.length?`<table><thead><tr><th>NVKD</th><th class="n">Doanh thu</th><th class="n">% target</th></tr></thead><tbody>${dn.map(([k,o])=>`<tr><td>${esc(o.name)}</td><td class="n">${fTy(o.dt)}</td><td class="n">${M.dowTgNv[k]?pcH(o.dt/M.dowTgNv[k],M.exp):'–'}</td></tr>`).join('')}<tr class="tot"><td>Tổng DOW</td><td class="n">${fTy(M.dowAct)}</td><td class="n">${M.dowTg?pcH(M.dowAct/M.dowTg,M.exp):'–'}</td></tr></tbody></table>`:'<p class="note">Chưa có dòng DOW trong tháng.</p>');
- const mx=Math.max(...G10.map(g=>Math.max(M.ga[g],M.gt[g])));
- const row=(nm,a,t,d,cls)=>{const p=t?a/t:null;return`<tr class="${cls||''}"><td>${nm}</td><td class="n">${t?fN(t):'–'}</td><td class="n">${fN(a)}</td><td class="hm" style="min-width:120px">${cls?'':barH(a,t,mx)}</td><td class="n">${t?pcH(p,M.exp):'–'}</td><td class="n">${t?(t-a>0?fN(t-a):'<span class="up">+'+fN(a-t)+'</span>'):'–'}</td>${M.done?'':`<td class="n hm">${t&&M.remWD?fN(Math.max(0,t-a)/M.remWD):'–'}</td>`}<td class="n">${fTy(d)}</td><td class="n hm">${cls==='sub'?'–':fP(M.act?a/M.act:null)}</td></tr>`};
- const ft=FIGHT.reduce((s,g)=>s+M.ga[g],0),fg=FIGHT.reduce((s,g)=>s+M.gt[g],0),fd=FIGHT.reduce((s,g)=>s+M.gd[g],0);
- $('#tblGroups').innerHTML=`<thead><tr><th>Nhóm hàng</th><th class="n">Target</th><th class="n">Thực tế</th><th class="hm"></th><th class="n">% đạt</th><th class="n">Còn thiếu</th>${M.done?'':'<th class="n hm">Cần/ngày</th>'}<th class="n">Doanh thu</th><th class="n hm">Tỷ trọng</th></tr></thead><tbody>`
-  +G10.map(g=>row(esc(g),M.ga[g],M.gt[g],M.gd[g])).join('')+row('Tổng 10 nhóm',M.act,M.tg,sumG(M.gd),'tot')+row('Fighting (Aposil + Alusil + Plus N5)',ft,fg,fd,'sub')+'</tbody>';
- const other=M.dtAll-sumG(M.gd);if(Math.abs(other)>=1)$('#tblGroups').insertAdjacentHTML('beforeend',`<tfoot><tr class="sub"><td colspan="9">Doanh thu ngoài 10 nhóm (vật phẩm, súng, nước rửa, chiết khấu): ${fTy(other)} · tổng doanh thu ${fTy(M.dtAll)}</td></tr></tfoot>`);
+ if(M.isY){
+  $('#statTitle').textContent=`Tổng hợp năm ${M.y}`;$('#paceTitle').textContent=`Sản lượng theo tháng, năm ${M.y}`;$('#paceNote').textContent='Cột là thực tế (thùng), vạch đen là target của tháng theo file DSMT.';
+  $('#paceLegend').innerHTML='<span><i class="sw" style="background:var(--teal)"></i>Thực tế (thùng)</span><span><i class="lk tg"></i>Target tháng</span>';
+  setFig('figPace',colFig(M.per.map(P=>({label:`T${P.mo}`,v:P.act,tg:P.tg,tip:`<b>Tháng ${P.mo}/${P.y}</b><br>${fN(P.act)} thùng · ${fTy(P.dt)}${P.tg?`<br>Target: ${fN(P.tg)} (${fP(P.actM/P.tg)})`:'<br>Chưa có DSMT'}`}))));
+  const best=M.per.reduce((a,b)=>b.act>a.act?b:a,M.per[0]),low=M.per.filter(P=>P.done).reduce((a,b)=>!a||b.act<a.act?b:a,null);
+  $('#paceStats').innerHTML=[['Tháng có dữ liệu',esc(rl(M.ms))],['Tháng có target',esc(rl(M.tgMs))],['Target lũy kế',`${fN(M.tg)} thùng`],['Thực tế cùng kỳ',`${fN(M.actM)} thùng`],['Hoàn thành',`<span class="big">${fP(M.tg?M.actM/M.tg:null)}</span>`],['Bình quân mỗi tháng',`${fN(M.act/M.ms.length)} thùng`],['Tháng cao nhất',`T${best.mo} · ${fN(best.act)}`],...(low?[['Tháng thấp nhất',`T${low.mo} · ${fN(low.act)}`]]:[])].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+ }else{
+  $('#statTitle').textContent='Nhịp ngày làm việc (T2–T7)';$('#paceTitle').textContent=M.tg?`Lũy kế ${fN(M.act)} thùng so với kỳ vọng ${fN(M.expA[M.cut]||0)} (${fP(M.expA[M.cut]?M.act/M.expA[M.cut]:null)})`:`Lũy kế ${fN(M.act)} thùng`;
+  $('#paceNote').textContent=`Tháng ${M.mo}/${M.y}, tính tới ngày ${M.cut}. Cột nền xám là Chủ nhật (không tính ngày làm việc).`;
+  $('#paceLegend').innerHTML='<span><i class="lk"></i>Thực tế lũy kế</span><span><i class="lk exp"></i>Kỳ vọng theo ngày làm việc</span><span><i class="lk tg"></i>Target tháng</span><span><i class="lk fc"></i>Dự báo theo nhịp hiện tại</span>';
+  setFig('figPace',paceFig(M));const gap=M.tg-M.act;
+  $('#paceStats').innerHTML=[['Ngày làm việc đã qua',`${M.elWD} / ${M.totWD}`],['Nhịp hiện tại',`${fN(M.pace)} thùng/ngày`],
+   ...(M.done?[['Kết quả cuối tháng',`<span class="big">${fP(M.tg?M.act/M.tg:null)}</span>`],[gap>0?'Thiếu so với target':'Vượt target',`${fN(Math.abs(gap))} thùng`]]
+   :[['Nhịp cần đạt',`<span class="big">${fN(M.need)}</span> thùng/ngày`],['Còn lại',`${M.remWD} ngày · ${fN(Math.max(0,gap))} thùng`],['Dự báo cuối tháng',`${fN(M.fc)} (${fP(M.tg?M.fc/M.tg:null)})`]])].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}
+ const dn=Object.entries(M.dowNv).sort((a,b)=>b[1].dt-a[1].dt),dk=M.isY?'dtm':'dt';
+ $('#dowBox').innerHTML=`<p class="note">Doanh thu sheet TTG, không cộng vào 10 nhóm. Target ${M.dowTg?fTy(M.dowTg):'chưa có'}${M.isY?' (lũy kế)':''}.</p>`+(dn.length?`<table><thead><tr><th>NVKD</th><th class="n">Doanh thu</th><th class="n">% target</th></tr></thead><tbody>${dn.map(([k,o])=>`<tr><td>${esc(o.name)}</td><td class="n">${fTy(o.dt)}</td><td class="n">${M.dowTgNv[k]?pcH(o[dk]/M.dowTgNv[k],M.exp):'–'}</td></tr>`).join('')}<tr class="tot"><td>Tổng DOW</td><td class="n">${fTy(M.dowAct)}</td><td class="n">${M.dowTg?pcH((M.isY?M.dowActM:M.dowAct)/M.dowTg,M.exp):'–'}</td></tr></tbody></table>`:'<p class="note">Chưa có dòng DOW.</p>');
+ const yx=M.isY&&Math.abs(M.act-M.actM)>.5,mx=Math.max(...G10.map(g=>Math.max(M.gm[g],M.gt[g])),1),dg=sumG(M.gd);
+ $('#grpNote').textContent=`Đơn vị thùng. Fighting = Aposil + Alusil + Alusil Plus N5, hiển thị riêng, không cộng vào tổng. ${scopeNote(M)}`;
+ const row=(nm,a,t,all,d,cls)=>{const p=t?a/t:null;return`<tr class="${cls||''}"><td>${nm}</td><td class="n">${t?fN(t):'–'}</td><td class="n">${fN(a)}</td><td class="hm" style="min-width:120px">${cls?'':barH(a,t,mx)}</td><td class="n">${t?pcH(p,M.exp):'–'}</td><td class="n">${t?(t-a>0?fN(t-a):'<span class="up">+'+fN(a-t)+'</span>'):'–'}</td>${M.isY||M.done?'':`<td class="n hm">${t&&M.remWD?fN(Math.max(0,t-a)/M.remWD):'–'}</td>`}${yx?`<td class="n">${fN(all)}</td>`:''}<td class="n">${fTy(d)}</td><td class="n hm">${cls==='sub'?'–':fP(M.act?all/M.act:null)}</td></tr>`};
+ const fa=FIGHT.reduce((s,g)=>s+M.gm[g],0),fg=FIGHT.reduce((s,g)=>s+M.gt[g],0),fd=FIGHT.reduce((s,g)=>s+M.gd[g],0),fl=FIGHT.reduce((s,g)=>s+M.ga[g],0);
+ $('#tblGroups').innerHTML=`<thead><tr><th>Nhóm hàng</th><th class="n">${M.isY?'Target lũy kế':'Target'}</th><th class="n">${yx?'Thực tế cùng kỳ':'Thực tế'}</th><th class="hm"></th><th class="n">% đạt</th><th class="n">Còn thiếu</th>${M.isY||M.done?'':'<th class="n hm">Cần/ngày</th>'}${yx?'<th class="n">Cả năm</th>':''}<th class="n">Doanh thu</th><th class="n hm">Tỷ trọng</th></tr></thead><tbody>`
+  +G10.map(g=>row(esc(g),M.gm[g],M.gt[g],M.ga[g],M.gd[g])).join('')+row('Tổng 10 nhóm',M.actM,M.tg,M.act,dg,'tot')+row('Fighting (Aposil + Alusil + Plus N5)',fa,fg,fl,fd,'sub')+'</tbody>';
+ const other=M.dtAll-dg;if(Math.abs(other)>=1)$('#tblGroups').insertAdjacentHTML('beforeend',`<tfoot><tr class="sub"><td colspan="10">Doanh thu ngoài 10 nhóm (vật phẩm, súng, nước rửa, chiết khấu): ${fTy(other)} · tổng doanh thu ${fTy(M.dtAll)}</td></tr></tfoot>`);
  drawTrend(M);
 }
 function drawTrend(M){
- document.querySelectorAll('[data-trend]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.trend===S.trend));
- let items;
- if(S.trend==='week'){const rg=[[1,7],[8,14],[15,21],[22,M.N]];items=M.wk.map((v,i)=>{const tg=M.tg&&M.totWD?M.tg*M.wkWD[i]/M.totWD:0;return{label:`Tuần ${i+1}`,v,tg,tip:`<b>Tuần ${i+1} (${rg[i][0]}–${rg[i][1]}/${M.mo})</b><br>${fN(v)} thùng · ${M.wkWD[i]} ngày làm việc${tg?`<br>Target tuần: ${fN(tg)} (${fP(v/tg)})`:''}`}});
+ $('#trendSeg').hidden=M.isY;document.querySelectorAll('[data-trend]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.trend===S.trend));let items,fmt;
+ if(M.isY){items=M.per.map(P=>({label:`T${P.mo}`,v:P.dt/1e9,tip:`<b>Tháng ${P.mo}/${P.y}</b><br>Doanh thu ${fTy(P.dt)}<br>${fN(P.act)} thùng`}));fmt=v=>v>=10||v===0?nf0.format(v):nf1.format(v);
+  $('#trendTitle').textContent=`Doanh thu theo tháng, năm ${M.y}`;$('#trendNote').textContent='Đơn vị tỷ đồng, chưa VAT.';$('#trendLegend').innerHTML='<span><i class="sw" style="background:var(--teal)"></i>Doanh thu (tỷ đ)</span>'}
+ else if(S.trend==='week'){const rg=[[1,7],[8,14],[15,21],[22,M.N]];items=M.wk.map((v,i)=>{const tg=M.tg&&M.totWD?M.tg*M.wkWD[i]/M.totWD:0;return{label:`Tuần ${i+1}`,v,tg,tip:`<b>Tuần ${i+1} (${rg[i][0]}–${rg[i][1]}/${M.mo})</b><br>${fN(v)} thùng · ${M.wkWD[i]} ngày làm việc${tg?`<br>Target tuần: ${fN(tg)} (${fP(v/tg)})`:''}`}});
   $('#trendTitle').textContent=`Sản lượng theo tuần, tháng ${M.mo}/${M.y}`;$('#trendNote').textContent='Target tuần chia theo số ngày làm việc trong tuần.'}
  else{const ms=months().filter(m=>m<=M.m).slice(-12);items=ms.map(m=>{const l=lite(m);return{label:`T${m%100}`,v:l.act,tg:l.tg,tip:`<b>Tháng ${m%100}/${Math.floor(m/100)}</b><br>${fN(l.act)} thùng · ${fTy(l.dt)}${l.tg?`<br>Target: ${fN(l.tg)} (${fP(l.act/l.tg)})`:'<br>Chưa có DSMT'}`}});
   $('#trendTitle').textContent='Sản lượng theo tháng';$('#trendNote').textContent=ms.length>1?`${ms.length} tháng có dữ liệu. Vạch target hiện khi có file DSMT của tháng đó.`:'Mới có 1 tháng dữ liệu: nạp thêm file Bảng kê FULL để xem nhiều tháng.'}
- setFig('figTrend',colFig(items));
+ if(!M.isY)$('#trendLegend').innerHTML='<span><i class="sw" style="background:var(--teal)"></i>Thực tế (thùng)</span><span><i class="lk tg"></i>Target</span>';
+ setFig('figTrend',colFig(items,fmt));
 }
 function vTeam(M){
- const ts=M.teams.slice().sort((a,b)=>(b.tg?b.t/b.tg:-1)-(a.tg?a.t/a.tg:-1));const mx=Math.max(...ts.map(t=>Math.max(t.t,t.tg)),1);
- $('#teamRank').innerHTML=ts.map((t,i)=>`<div class="rank"><span class="no">${i+1}</span><span class="nm">${esc(t.name)}<small>${t.mem.length} NVKD · ${fTy(t.dt)}</small></span><span class="rb" data-tip="${esc(`<b>${esc(t.name)}</b><br>Thực tế ${fN(t.t)} / target ${fN(t.tg)} thùng`)}">${barH(t.t,t.tg,mx)}</span><span class="r">${t.tg?pcH(t.t/t.tg,M.exp):'–'}<small>${fN(t.t)} / ${t.tg?fN(t.tg):'–'}</small></span></div>`).join('')||'<p class="note">Chưa có dữ liệu team.</p>';
- const gs=G10.filter(g=>M.gt[g]>0).sort((a,b)=>M.gt[b]-M.gt[a]).slice(0,6);const tl=teamOrder(M);const cols=['var(--s1)','var(--s2)','var(--s3)','light-dark(#f2a600,#d28e05)','light-dark(#ee7fac,#e24d8b)','light-dark(#008a17,#0aac23)'];
- $('#teamLegend').innerHTML=tl.map((t,j)=>`<span><i class="sw" style="background:${cols[j%6]}"></i>${esc(t.name)}</span>`).join('')+'<span><i class="lk tg"></i>Mốc 100%</span>';
+ $('#rankNote').textContent=`Thanh là thực tế, vạch đen là target. Đơn vị thùng, 10 nhóm hàng. ${M.isY?scopeNote(M)+' Team theo cơ cấu DSMT mới nhất.':''}`;
+ const ts=M.teams.slice().sort((a,b)=>(b.tg?b.tm/b.tg:-1)-(a.tg?a.tm/a.tg:-1)),mx=Math.max(...ts.map(t=>Math.max(t.tm,t.tg)),1);
+ $('#teamRank').innerHTML=ts.map((t,i)=>`<div class="rank"><span class="no">${i+1}</span><span class="nm">${esc(t.name)}<small>${t.mem.length} NVKD · ${fTy(t.dt)}</small></span><span class="rb" data-tip="${esc(`<b>${esc(t.name)}</b><br>Thực tế ${fN(t.tm)} / target ${fN(t.tg)} thùng${M.isY?`<br>Cả năm: ${fN(t.t)} thùng`:''}`)}">${barH(t.tm,t.tg,mx)}</span><span class="r">${t.tg?pcH(t.tm/t.tg,M.exp):'–'}<small>${fN(t.tm)} / ${t.tg?fN(t.tg):'–'}</small></span></div>`).join('')||'<p class="note">Chưa có dữ liệu team.</p>';
+ const gs=G10.filter(g=>M.gt[g]>0).sort((a,b)=>M.gt[b]-M.gt[a]).slice(0,6),tl=teamOrder(M);
+ $('#teamLegend').innerHTML=tl.map((t,j)=>`<span><i class="sw" style="background:${TCOL[j%6]}"></i>${esc(t.name)}</span>`).join('')+'<span><i class="lk tg"></i>Mốc 100%</span>';
  setFig('figTeam',teamFig(M,gs.length?gs:['Apollo','Foam']));
- const head=`<thead><tr><th>Team</th><th class="n">Tổng</th>${G10.map(g=>`<th class="n">${esc(g)}</th>`).join('')}<th class="n">Fighting</th></tr></thead>`;
  const rw=(nm,g,tv,cls)=>{const a=sumG(g),t=sumG(tv),fa=FIGHT.reduce((s,x)=>s+(g[x]||0),0),ft=FIGHT.reduce((s,x)=>s+(tv[x]||0),0);return`<tr class="${cls||''}"><td><b>${esc(nm)}</b></td><td>${cellH(a,t,M.exp)}</td>${G10.map(x=>`<td>${cellH(g[x]||0,tv[x]||0,M.exp)}</td>`).join('')}<td>${cellH(fa,ft,M.exp)}</td></tr>`};
- $('#tblTeam').innerHTML=head+'<tbody>'+ts.map(t=>rw(t.name,t.g,t.tv)).join('')+rw('Tổng Miền Bắc',M.ga,M.gt,'tot')+'</tbody>';
+ $('#tblTeam').innerHTML=`<thead><tr><th>Team</th><th class="n">Tổng</th>${G10.map(g=>`<th class="n">${esc(g)}</th>`).join('')}<th class="n">Fighting</th></tr></thead><tbody>`+ts.map(t=>rw(t.name,t.gm,t.tv)).join('')+rw('Tổng Miền Bắc',M.gm,M.gt,'tot')+'</tbody>';
 }
 function vNV(M){
  const sel=$('#nvTeam'),cur=sel.value;sel.innerHTML='<option value="">Tất cả team</option>'+M.teams.map(t=>`<option${t.name===cur?' selected':''}>${esc(t.name)}</option>`).join('');
- const q=key($('#nvSearch').value),only=$('#nvFlag').checked;
- $('#nvNote').textContent=`Nhóm theo team, xếp theo target giảm dần. ${M.done?'Tháng đã khép lại: mức kỳ vọng là 100% target.':`Mức kỳ vọng tới ngày ${M.cut}: ${fP(M.exp)} target.`} ▲ vượt bất thường (≥130% kỳ vọng), ▼ hụt bất thường (≤60% kỳ vọng).`;
- const ts=M.teams.slice().sort((a,b)=>b.tg-a.tg);let h=`<thead><tr><th>NVKD</th><th class="n">Target</th><th class="n">Thực tế</th><th class="n">% đạt</th><th>Cảnh báo</th>${G10.map(g=>`<th class="n">${esc(g)}</th>`).join('')}<th class="n">Doanh thu</th></tr></thead><tbody>`;let cnt=0;
- for(const t of ts){if(cur&&t.name!==cur)continue;const mem=t.mem.filter(p=>(!q||key(p.name).includes(q))&&(!only||flag(p.t,p.tg,M.exp)||G10.some(g=>{const f=flag(p.g[g]||0,p.tv?p.tv[g]||0:0,M.exp);return f&&f.c!=='info'})));if(!mem.length)continue;
-  h+=`<tr class="team"><td>${esc(t.name)}</td><td class="n">${fN(t.tg)}</td><td class="n">${fN(t.t)}</td><td class="n">${t.tg?pcH(t.t/t.tg,M.exp):'–'}</td><td></td>${G10.map(g=>`<td class="n">${t.tv[g]?fP((t.g[g]||0)/t.tv[g]):'–'}</td>`).join('')}<td class="n">${fTy(t.dt)}</td></tr>`;
-  for(const p of mem){cnt++;const f=flag(p.t,p.tg,M.exp);const gf=G10.map(g=>({g,f:flag(p.g[g]||0,p.tv?p.tv[g]||0:0,M.exp)})).filter(x=>x.f&&x.f.c!=='info');
-   h+=`<tr><td>${esc(p.name)}</td><td class="n">${p.tg?fN(p.tg):'–'}</td><td class="n">${fN(p.t)}</td><td class="n">${p.tg?pcH(p.t/p.tg,M.exp):'–'}</td><td>${f?`<span class="flag ${f.c}">${f.i} ${f.l}</span>`:''}${gf.length?`<div class="note" style="margin:2px 0 0">${gf.map(x=>`${x.f.i} ${esc(x.g)}`).join(', ')}</div>`:''}</td>${G10.map(g=>`<td>${cellH(p.g[g]||0,p.tv?p.tv[g]||0:0,M.exp)}</td>`).join('')}<td class="n">${fTy(p.dt)}</td></tr>`}}
- $('#tblNV').innerHTML=h+(cnt?'':'<tr><td colspan="16" class="note">Không có NVKD phù hợp bộ lọc.</td></tr>')+'</tbody>';
+ const q=key($('#nvSearch').value),only=$('#nvFlag').checked,yx=M.isY&&Math.abs(M.act-M.actM)>.5;
+ $('#nvNote').textContent=`Nhóm theo team, xếp theo target giảm dần. ${M.isY?scopeNote(M):M.done?'Tháng đã khép lại: mức kỳ vọng là 100% target.':`Mức kỳ vọng tới ngày ${M.cut}: ${fP(M.exp)} target.`} ▲ vượt bất thường (≥130% kỳ vọng), ▼ hụt bất thường (≤60% kỳ vọng).`;
+ const ts=M.teams.slice().sort((a,b)=>b.tg-a.tg),nc=G10.length+(yx?7:6);
+ let h=`<thead><tr><th>NVKD</th><th class="n">${M.isY?'Target lũy kế':'Target'}</th><th class="n">${yx?'Thực tế cùng kỳ':'Thực tế'}</th><th class="n">% đạt</th><th>Cảnh báo</th>${G10.map(g=>`<th class="n">${esc(g)}</th>`).join('')}${yx?'<th class="n">Thùng cả năm</th>':''}<th class="n">Doanh thu</th></tr></thead><tbody>`;let cnt=0;
+ for(const t of ts){if(cur&&t.name!==cur)continue;const mem=t.mem.filter(p=>(!q||key(p.name).includes(q))&&(!only||flag(p.tm,p.tg,M.exp)||G10.some(g=>{const f=flag(p.gm[g]||0,p.tv[g]||0,M.exp);return f&&f.c!=='info'})));if(!mem.length)continue;
+  h+=`<tr class="team"><td>${esc(t.name)}</td><td class="n">${fN(t.tg)}</td><td class="n">${fN(t.tm)}</td><td class="n">${t.tg?pcH(t.tm/t.tg,M.exp):'–'}</td><td></td>${G10.map(g=>`<td class="n">${t.tv[g]?fP((t.gm[g]||0)/t.tv[g]):'–'}</td>`).join('')}${yx?`<td class="n">${fN(t.t)}</td>`:''}<td class="n">${fTy(t.dt)}</td></tr>`;
+  for(const p of mem){cnt++;const f=flag(p.tm,p.tg,M.exp),gf=G10.map(g=>({g,f:flag(p.gm[g]||0,p.tv[g]||0,M.exp)})).filter(x=>x.f&&x.f.c!=='info');
+   h+=`<tr><td>${esc(p.name)}</td><td class="n">${p.tg?fN(p.tg):'–'}</td><td class="n">${fN(p.tm||(!p.tg?p.t:0))}</td><td class="n">${p.tg?pcH(p.tm/p.tg,M.exp):'–'}</td><td>${f?`<span class="flag ${f.c}">${f.i} ${f.l}</span>`:''}${gf.length?`<div class="note" style="margin:2px 0 0">${gf.map(x=>`${x.f.i} ${esc(x.g)}`).join(', ')}</div>`:''}</td>${G10.map(g=>`<td>${cellH(p.gm[g]||0,p.tv[g]||0,M.exp)}</td>`).join('')}${yx?`<td class="n">${fN(p.t)}</td>`:''}<td class="n">${fTy(p.dt)}</td></tr>`}}
+ $('#tblNV').innerHTML=h+(cnt?'':`<tr><td colspan="${nc}" class="note">Không có NVKD phù hợp bộ lọc.</td></tr>`)+'</tbody>';
 }
 function vMix(M){
- $('#mixTitle').textContent=`Tỷ trọng nhóm hàng, tháng ${M.mo}/${M.y}`;const dt=sumG(M.gd);const rs=G10.slice().sort((a,b)=>M.ga[b]-M.ga[a]);
- const sh=g=>M.act?M.ga[g]/M.act:0,sd=g=>dt?M.gd[g]/dt:0,mx=Math.max(...G10.map(g=>Math.max(sh(g),sd(g))),.01);
- const bar=v=>`<div class="bar"><i style="width:${(v/mx*100).toFixed(2)}%"></i></div>`;
- $('#tblMix').innerHTML=`<thead><tr><th>Nhóm hàng</th><th class="n">Thùng</th><th class="n">% thùng</th><th style="min-width:110px"></th><th class="n">Doanh thu</th><th class="n">% doanh thu</th><th style="min-width:110px"></th><th class="n">Giá BQ/thùng (nghìn đ)</th></tr></thead><tbody>`+rs.map(g=>`<tr><td>${esc(g)}</td><td class="n">${fN(M.ga[g])}</td><td class="n">${fP(sh(g))}</td><td>${bar(sh(g))}</td><td class="n">${fTy(M.gd[g])}</td><td class="n">${fP(sd(g))}</td><td>${bar(sd(g))}</td><td class="n">${M.ga[g]?fN(M.gd[g]/M.ga[g]/1000):'–'}</td></tr>`).join('')+`<tr class="tot"><td>Tổng 10 nhóm</td><td class="n">${fN(M.act)}</td><td class="n">100%</td><td></td><td class="n">${fTy(dt)}</td><td class="n">100%</td><td></td><td class="n">${M.act?fN(dt/M.act/1000):'–'}</td></tr></tbody>`;
- const ms=months().filter(m=>m<=M.m).slice(-12);let pts,lab,unit;
- if(ms.length>=2){pts=ms.map(m=>{const l=lite(m);return{l:`T${m%100}`,ga:l.ga,a:l.act}});unit='tháng';$('#shiftTitle').textContent=`Dịch chuyển cơ cấu ${ms.length} tháng gần nhất`}
- else{pts=M.wk.map((v,i)=>({l:`Tuần ${i+1}`,ga:null,a:v}));const wg=[0,1,2,3].map(()=>Object.fromEntries(G10.map(g=>[g,0])));const s=pick(M.m,'rows');for(const r of(s?s.byM.rows[M.m]||[]:[]))if(r.g){const d=r.d%100;wg[d<=7?0:d<=14?1:d<=21?2:3][r.g]+=r.t}pts.forEach((p,i)=>p.ga=wg[i]);unit='tuần';$('#shiftTitle').textContent=`Dịch chuyển cơ cấu theo tuần, tháng ${M.mo}/${M.y}`}
+ $('#mixTitle').textContent=M.isY?`Tỷ trọng nhóm hàng, năm ${M.y} (${rl(M.ms)})`:`Tỷ trọng nhóm hàng, tháng ${M.mo}/${M.y}`;const dt=sumG(M.gd),rs=G10.slice().sort((a,b)=>M.ga[b]-M.ga[a]);
+ const sh=g=>M.act?M.ga[g]/M.act:0,sd=g=>dt?M.gd[g]/dt:0,mx=Math.max(...G10.map(g=>Math.max(sh(g),sd(g))),.01),bar=v=>`<div class="bar"><i style="width:${(v/mx*100).toFixed(2)}%"></i></div>`;
+ $('#tblMix').innerHTML=`<thead><tr><th>Nhóm hàng</th><th class="n">Thùng</th><th class="n">% thùng</th><th class="hm" style="min-width:110px"></th><th class="n">Doanh thu</th><th class="n">% doanh thu</th><th class="hm" style="min-width:110px"></th><th class="n">Giá BQ/thùng (nghìn đ)</th></tr></thead><tbody>`+rs.map(g=>`<tr><td>${esc(g)}</td><td class="n">${fN(M.ga[g])}</td><td class="n">${fP(sh(g))}</td><td class="hm">${bar(sh(g))}</td><td class="n">${fTy(M.gd[g])}</td><td class="n">${fP(sd(g))}</td><td class="hm">${bar(sd(g))}</td><td class="n">${M.ga[g]?fN(M.gd[g]/M.ga[g]/1000):'–'}</td></tr>`).join('')+`<tr class="tot"><td>Tổng 10 nhóm</td><td class="n">${fN(M.act)}</td><td class="n">100%</td><td class="hm"></td><td class="n">${fTy(dt)}</td><td class="n">100%</td><td class="hm"></td><td class="n">${M.act?fN(dt/M.act/1000):'–'}</td></tr></tbody>`;
+ const ms=M.isY?M.ms:months().filter(m=>m<=M.m).slice(-12);let pts,unit;
+ if(ms.length>=2){pts=ms.map(m=>{const l=lite(m);return{l:`T${m%100}`,ga:l.ga,a:l.act}});unit='tháng';$('#shiftTitle').textContent=M.isY?`Dịch chuyển cơ cấu trong năm ${M.y}`:`Dịch chuyển cơ cấu ${ms.length} tháng gần nhất`}
+ else{const wg=[0,1,2,3].map(()=>Object.fromEntries(G10.map(g=>[g,0])));const s=pick(M.m,'rows');for(const r of(s?s.byM.rows[M.m]||[]:[]))if(r.g){const d=r.d%100;wg[d<=7?0:d<=14?1:d<=21?2:3][r.g]+=r.t}pts=M.wk.map((v,i)=>({l:`Tuần ${i+1}`,ga:wg[i],a:v}));unit='tuần';$('#shiftTitle').textContent=`Dịch chuyển cơ cấu theo tuần, tháng ${M.mo}/${M.y}`}
  pts=pts.filter(p=>p.a>0);
  $('#shiftNote').textContent=pts.length>=2?`Tỷ trọng thùng của từng nhóm qua các ${unit}, thang đo riêng mỗi nhóm. Mũi tên: thay đổi điểm % so với ${unit} trước.`:'Cần ít nhất 2 kỳ dữ liệu để xem dịch chuyển.';
- const ser=G10.map(g=>{const v=pts.map(p=>p.a?p.ga[g]/p.a:0);const d=v.length>1?v[v.length-1]-v[v.length-2]:0;return{g,v,d}}).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d));
- $('#smg').innerHTML=pts.length<2?'':ser.map(s=>{const lo=Math.min(...s.v),hi=Math.max(...s.v),rg=hi-lo||hi||1,n=s.v.length;const P=s.v.map((v,i)=>`${(i/(n-1)*100).toFixed(1)},${(40-((v-lo)/rg)*34-3).toFixed(1)}`);
-  const tipT=`<b>${esc(s.g)}</b><br>${pts.map((p,i)=>`${esc(p.l)}: ${fP(s.v[i])}`).join('<br>')}`;
-  return`<div class="sm" data-tip="${esc(tipT)}"><div class="h"><b>${esc(s.g)}</b><span>${fP(s.v[n-1])}</span></div><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="${P.join(' ')}" fill="none" stroke="var(--teal)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><div class="f">${esc(pts[0].l)} ${fP(s.v[0])} → ${esc(pts[n-1].l)} · ${Math.abs(s.d)<.0005?'<span>không đổi</span>':`<span class="${s.d>0?'up':'dn'}">${s.d>0?'▲':'▼'} ${nf1.format(Math.abs(s.d*100))} điểm</span>`}</div></div>`}).join('');
+ const ser=G10.map(g=>{const v=pts.map(p=>p.a?p.ga[g]/p.a:0);return{g,v,d:v.length>1?v[v.length-1]-v[v.length-2]:0}}).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d));
+ $('#smg').innerHTML=pts.length<2?'':ser.map(s=>{const lo=Math.min(...s.v),hi=Math.max(...s.v),rg=hi-lo||hi||1,n=s.v.length,P=s.v.map((v,i)=>`${(i/(n-1)*100).toFixed(1)},${(40-((v-lo)/rg)*34-3).toFixed(1)}`);
+  return`<div class="sm" data-tip="${esc(`<b>${esc(s.g)}</b><br>${pts.map((p,i)=>`${esc(p.l)}: ${fP(s.v[i])}`).join('<br>')}`)}"><div class="h"><b>${esc(s.g)}</b><span>${fP(s.v[n-1])}</span></div><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="${P.join(' ')}" fill="none" stroke="var(--teal)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><div class="f">${esc(pts[0].l)} ${fP(s.v[0])} → ${esc(pts[n-1].l)} · ${Math.abs(s.d)<.0005?'<span>không đổi</span>':`<span class="${s.d>0?'up':'dn'}">${s.d>0?'▲':'▼'} ${nf1.format(Math.abs(s.d*100))} điểm</span>`}</div></div>`}).join('');
  $('#tblShift').innerHTML=pts.length<2?'':`<thead><tr><th>Nhóm</th>${pts.map(p=>`<th class="n">${esc(p.l)}</th>`).join('')}</tr></thead><tbody>${G10.map(g=>`<tr><td>${esc(g)}</td>${pts.map(p=>`<td class="n">${fP(p.a?p.ga[g]/p.a:0)}</td>`).join('')}</tr>`).join('')}<tr class="tot"><td>Tổng thùng</td>${pts.map(p=>`<td class="n">${fN(p.a)}</td>`).join('')}</tr></tbody>`;
 }
 function vCust(M){
  const tt=CH3.reduce((s,c)=>s+(M.ch[c]?M.ch[c].t:0),0)||1,td=CH3.reduce((s,c)=>s+(M.ch[c]?M.ch[c].dt:0),0)||1;
  const seg=(f,tot,lbl)=>`<div class="note" style="margin:10px 0 0">${lbl}</div><div class="segbar" role="img" aria-label="${esc(lbl)}">${CH3.map(c=>{const v=M.ch[c]?M.ch[c][f]:0,p=v/tot;return p>0?`<div style="flex:${p} 1 0;background:${CHC[c]}" data-tip="${esc(`<b>${c}</b><br>${f==='t'?fN(v)+' thùng':fTy(v)} · ${fP(p)}`)}">${p>=.08?fP(p):''}</div>`:''}).join('')}</div>`;
  $('#chMix').innerHTML=`<div class="legend">${CH3.map(c=>`<span><i class="sw" style="background:${CHC[c]}"></i>${c}</span>`).join('')}</div>`+seg('t',tt,'Tỷ trọng theo thùng')+seg('dt',td,'Tỷ trọng theo doanh thu');
- $('#chCards').innerHTML=CH3.map(c=>{const o=M.ch[c]||{t:0,dt:0},t=M.T?M.T.ch[c]||0:0;return`<div class="chc" style="border-color:${CHC[c]}"><div class="l"><b>${c}</b></div><div class="v">${fN(o.t)} thùng</div><div class="s">${fP(o.t/tt)} sản lượng · ${fTy(o.dt)} (${fP(o.dt/td)})</div><div class="s" style="margin-top:4px">Target ${t?fN(t):'–'} · ${t?pcH(o.t/t,M.exp):'chưa có target'}</div></div>`}).join('');
+ $('#chCards').innerHTML=CH3.map(c=>{const o=M.ch[c]||{t:0,tm:0,dt:0},t=M.chT[c]||0;return`<div class="chc" style="border-color:${CHC[c]}"><div class="l"><b>${c}</b></div><div class="v">${fN(o.t)} thùng</div><div class="s">${fP(o.t/tt)} sản lượng · ${fTy(o.dt)} (${fP(o.dt/td)})</div><div class="s" style="margin-top:4px">Target ${M.isY?'lũy kế ':''}${t?fN(t):'–'} · ${t?pcH(o.tm/t,M.exp):'chưa có target'}</div></div>`}).join('');
  const q=key($('#custSearch').value),cf=$('#custCh').value,f=S.cs;document.querySelectorAll('[data-cs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cs===f));
- let list=M.cust.filter(c=>(!q||key(c.name).includes(q))&&(!cf||c.ch===cf)).sort((a,b)=>b[f]-a[f]);const total=list.length;const show=S.custAll?list:list.slice(0,20);const mx=Math.max(...show.map(c=>c[f]),1);
- $('#custNote').textContent=`${fN(M.cust.length)} khách hàng có phát sinh trong tháng. Target lấy theo sheet Chi tiết MB (khớp theo tên khách).`;
- $('#tblCust').innerHTML=`<thead><tr><th class="n">#</th><th>Khách hàng</th><th>Kênh</th><th>NVKD</th><th class="n">Thùng</th><th style="min-width:100px"></th><th class="n">Doanh thu</th><th class="n">Target</th><th class="n">% đạt</th></tr></thead><tbody>`+show.map((c,i)=>`<tr><td class="n">${i+1}</td><td>${esc(c.name)}</td><td>${esc(c.ch)}</td><td>${esc(S.names[key(c.nv)]||c.nv)}</td><td class="n">${fN(c.t)}</td><td>${barH(Math.max(0,c[f]),0,mx)}</td><td class="n">${fTy(c.dt)}</td><td class="n">${c.tg?fN(c.tg):'–'}</td><td class="n">${c.tg?pcH(c.t/c.tg,M.exp):'–'}</td></tr>`).join('')+(total?'':'<tr><td colspan="9" class="note">Không có khách hàng phù hợp.</td></tr>')+'</tbody>';
+ const list=M.cust.filter(c=>(!q||key(c.name).includes(q))&&(!cf||c.ch===cf)).sort((a,b)=>b[f]-a[f]),total=list.length,show=S.custAll?list:list.slice(0,20),mx=Math.max(...show.map(c=>c[f]),1);
+ $('#custNote').textContent=`${fN(M.cust.length)} khách hàng có phát sinh ${M.isY?`trong năm ${M.y}`:'trong tháng'}. Target lấy theo sheet Chi tiết MB (khớp theo tên khách)${M.isY?', % so trên các tháng có target':''}.`;
+ $('#tblCust').innerHTML=`<thead><tr><th class="n">#</th><th>Khách hàng</th><th>Kênh</th><th>NVKD</th><th class="n">${M.isY?'Thùng cả năm':'Thùng'}</th><th class="hm" style="min-width:100px"></th><th class="n">Doanh thu</th><th class="n">${M.isY?'Target lũy kế':'Target'}</th><th class="n">% đạt</th></tr></thead><tbody>`+show.map((c,i)=>`<tr><td class="n">${i+1}</td><td>${esc(c.name)}</td><td>${esc(c.ch)}</td><td>${esc(S.names[key(c.nv)]||c.nv)}</td><td class="n">${fN(c.t)}</td><td class="hm">${barH(Math.max(0,c[f]),0,mx)}</td><td class="n">${fTy(c.dt)}</td><td class="n">${c.tg?fN(c.tg):'–'}</td><td class="n">${c.tg?pcH(c.tm/c.tg,M.exp):'–'}</td></tr>`).join('')+(total?'':'<tr><td colspan="9" class="note">Không có khách hàng phù hợp.</td></tr>')+'</tbody>';
  const b=$('#custMore');b.hidden=total<=20;b.textContent=S.custAll?'Thu gọn top 20':`Xem tất cả ${fN(total)} khách hàng`;
 }
 
-/* ---------- lưu tạm (IndexedDB) ---------- */
+/* ---------- lưu dữ liệu: artifact (db) + trình duyệt (IndexedDB) ---------- */
+const CHS=['Đại Lý','Trực Tiếp','Dự Án','Khác'];
+function pseudo(sm,m,f,rows){const s={id:sm.id,name:sm.name,origin:sm.origin,asOf:sm.asOf,kind:'sales',byM:{rows:{},dow:{}},stat:{rows:{},dow:{}}};s.byM[f][m]=rows;s.stat[f][m]={max:sm.max,n:sm.n};return s}
+function compact(){const out=[],allM=new Set();for(const s of S.src)if(s.kind==='sales'){for(const m in s.byM.rows)allM.add(+m);for(const m in s.byM.dow)allM.add(+m)}
+ for(const m of allM)for(const f of['rows','dow']){const s=pick(m,f);if(!s)continue;const st=s.stat[f][m];out.push(pseudo({id:s.id,name:s.name,origin:s.origin,asOf:s.asOf,max:st.max,n:st.n},m,f,s.byM[f][m]))}
+ const best={};for(const s of S.src)if(s.kind==='dsmt'&&(!best[s.m]||s.asOf>best[s.m].asOf))best[s.m]=s;S.src=[...out,...Object.values(best)];rebuild()}
+function enc(rows,f){const nv=[],kh=[],nI=new Map(),kI=new Map(),ix=(mp,a,v)=>{let i=mp.get(v);if(i===undefined){i=a.length;a.push(v);mp.set(v,i)}return i};
+ const r=rows.map(x=>{const a=[x.d%100,ix(nI,nv,x.nv),ix(kI,kh,x.kh)];if(f==='rows')a.push(x.g?G10.indexOf(x.g):-1,Math.max(0,CHS.indexOf(x.ch)));a.push(+(+x.t).toFixed(4),Math.round(x.dt));return a.join(',')}).join(';');return{nv,kh,r}}
+function dec(o,m,f){if(!o.r)return[];const base=m*100;return o.r.split(';').map(s=>{const a=s.split(','),d=base+ +a[0],nv=o.nv[+a[1]]||'',kh=o.kh[+a[2]]||'';return f==='rows'?{d,nv,kh,g:+a[3]>=0?G10[+a[3]]:null,ch:CHS[+a[4]]||'Khác',t:+a[5],dt:+a[6]}:{d,nv,kh,t:+a[3],dt:+a[4]}})}
+let DB=null,USER=null,canW=null,metaStr='';
+async function caps(){if(!(window.claude&&window.claude.use))for(let i=0;i<8&&!(window.claude&&window.claude.use);i++)await sleep(200);if(!(window.claude&&window.claude.use))return;
+ try{[DB,USER]=await Promise.all([window.claude.use('db').catch(()=>null),window.claude.use('user').catch(()=>null)])}catch(e){}
+ if(USER)try{canW=await USER.can('data.write')}catch(e){canW=null}}
+async function dbLoad(){
+ const snap=await Promise.race([DB.collection('mb').get(),sleep(15000).then(()=>{throw{code:'timeout',message:'quá thời gian'}})]);
+ const by={};for(const d of snap.docs){const x=d.data();if(x&&typeof x.j==='string')by[d.id]=x.j}
+ if(!by.meta)return false;metaStr=by.meta;const meta=JSON.parse(by.meta),src=[];
+ for(const [k,o] of Object.entries(meta.idx||{})){const m=+k.slice(1);
+  if(k[0]==='t'){if(by[k]){const x=JSON.parse(by[k]);src.push({...x.src,kind:'dsmt',m,T:x.T})}continue}
+  const f=k[0]==='r'?'rows':'dow';let rows=[],sm=null;for(let i=0;i<(o.parts||1);i++){const s=by[`${k}-${i}`];if(!s){rows=null;break}const x=JSON.parse(s);sm=x.src;rows=rows.concat(dec(x,m,f))}
+  if(rows&&sm)src.push(pseudo(sm,m,f,rows))}
+ S.src=src;S.seen=meta.seen||{};S.loadedAt=meta.loadedAt||null;S.dbIdx=meta.idx||{};rebuild();return src.length>0}
+async function dbSave(){
+ if(!DB||canW===false)return false;
+ const idx={...S.dbIdx},want={},te=new TextEncoder();
+ for(const s of S.src){if(s.kind==='dsmt'){want['t'+s.m]={sig:`${s.id}@${s.asOf}`,s};continue}for(const f of['rows','dow'])for(const m in s.byM[f]){const st=s.stat[f][m];want[(f==='rows'?'r':'d')+m]={sig:`${s.id}@${s.asOf}@${st.max}@${st.n}`,s,f,m:+m}}}
+ const ks=Object.keys(want);let i0=0;
+ for(const k of ks){const w=want[k];i0++;if(idx[k]&&idx[k].sig===w.sig)continue;setMsg(`Đang lưu dữ liệu vào artifact (${i0}/${ks.length})…`);
+  if(k[0]==='t'){await DB.doc('mb/'+k).set({j:JSON.stringify({src:{id:w.s.id,name:w.s.name,origin:w.s.origin,asOf:w.s.asOf},T:w.s.T})});idx[k]={sig:w.sig,parts:1};continue}
+  const rows=w.s.byM[w.f][w.m],st=w.s.stat[w.f][w.m],sm={id:w.s.id,name:w.s.name,origin:w.s.origin,asOf:w.s.asOf,max:st.max,n:st.n};let parts=1,docs;
+  for(;;){docs=[];const sz=Math.ceil(rows.length/parts)||1;let ok=true;for(let i=0;i<parts;i++){const j=JSON.stringify({src:sm,...enc(rows.slice(i*sz,(i+1)*sz),w.f)});if(te.encode(j).length>230000){ok=false;break}docs.push(j)}if(ok)break;parts++}
+  for(let i=0;i<docs.length;i++)await DB.doc(`mb/${k}-${i}`).set({j:docs[i]});
+  for(let i=docs.length;i<(idx[k]?idx[k].parts:0);i++)await DB.doc(`mb/${k}-${i}`).delete();idx[k]={sig:w.sig,parts:docs.length}}
+ for(const k of Object.keys(idx))if(!want[k]){if(k[0]==='t')await DB.doc('mb/'+k).delete();else for(let i=0;i<(idx[k].parts||1);i++)await DB.doc(`mb/${k}-${i}`).delete();delete idx[k]}
+ const ms=JSON.stringify({v:1,loadedAt:S.loadedAt,seen:S.seen,idx});if(ms!==metaStr){await DB.doc('mb/meta').set({j:ms});metaStr=ms}S.dbIdx=idx;return true}
+async function dbClear(){if(!DB||canW===false)return;for(const [k,o] of Object.entries(S.dbIdx||{})){if(k[0]==='t')await DB.doc('mb/'+k).delete();else for(let i=0;i<(o.parts||1);i++)await DB.doc(`mb/${k}-${i}`).delete()}await DB.doc('mb/meta').delete();S.dbIdx={};metaStr=''}
 function idb(){return new Promise((res,rej)=>{let q;try{q=indexedDB.open('apollo-mb-dash',1)}catch(e){rej(e);return}q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
 async function idbGet(k){const db=await idb();return new Promise((res,rej)=>{const r=db.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function idbSet(k,v){const db=await idb();return new Promise((res,rej)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
-const save=()=>idbSet('state',{src:S.src,mode:S.mode,loadedAt:S.loadedAt}).catch(()=>{});
+async function persist(){compact();await idbSet('state',{src:S.src,loadedAt:S.loadedAt,seen:S.seen}).catch(()=>{});
+ if(!DB)return'local';if(canW===false)return'readonly';try{await dbSave();return'db'}catch(e){if(e&&e.code==='invalid_argument'){canW=false;return'readonly'}return'err:'+(e&&(e.code||e.message))}}
+const saveNote=r=>r==='db'?' Đã lưu vào artifact: lần sau mở không cần nạp lại.':r==='readonly'?' Bạn chỉ có quyền xem nên dữ liệu này chỉ lưu trên trình duyệt này.':r==='local'?' Đã lưu trên trình duyệt này.':` Chưa lưu được vào artifact (${r.slice(4)}), dữ liệu chỉ lưu trên trình duyệt này.`;
 
 /* ---------- nạp file ---------- */
 async function addFiles(list){
  const fs=[...list].filter(f=>/\.(xlsx|xlsm|xls)$/i.test(f.name));if(!fs.length){setMsg('Chỉ nhận file Excel (.xlsx).',true);return}
  const done=[],bad=[];
  for(let i=0;i<fs.length;i++){const f=fs[i];setMsg(`Đang đọc ${f.name} (${i+1}/${fs.length})…`);prog(i/fs.length);await sleep(30);
-  try{const s=ingest(new Uint8Array(await f.arrayBuffer()),{id:'file:'+f.name,name:f.name,asOf:f.lastModified,origin:'file'});done.push(s.kind==='dsmt'?`${f.name} → DSMT ${mLabel(s.m)}`:`${f.name} → Bảng kê ${Object.keys(s.byM.rows).map(m=>mLabel(+m)).join(', ')}`)}catch(e){bad.push(`${f.name}: ${e.message}`)}}
- prog(null);S.mode='file';S.loadedAt=Date.now();await save();render();
- setMsg((done.length?'Đã nạp: '+done.join(' · '):'')+(bad.length?' Lỗi: '+bad.join(' · '):''),bad.length>0&&!done.length,null,!bad.length);
+  try{const s=ingest(new Uint8Array(await f.arrayBuffer()),{id:'file:'+f.name,name:f.name,asOf:f.lastModified,origin:'file'});done.push(s.kind==='dsmt'?`${f.name} → DSMT ${mLabel(s.m)}`:`${f.name} → Bảng kê ${rl(Object.keys(s.byM.rows).map(Number).sort((a,b)=>a-b))}`)}catch(e){bad.push(`${f.name}: ${e.message}`)}}
+ prog(.95);S.loadedAt=Date.now();const r=done.length?await persist():'';prog(null);if(done.length)S.mode=r==='db'?'db':'file';render();
+ setMsg((done.length?'Đã nạp: '+done.join(' · ')+'.'+saveNote(r):'')+(bad.length?' Lỗi: '+bad.join(' · '):''),bad.length>0&&!done.length,null,!bad.length&&r==='db');
 }
 $('#btnFile').onclick=()=>$('#fileIn').click();$('#btnFile2').onclick=()=>$('#fileIn').click();
 $('#fileIn').onchange=e=>{addFiles(e.target.files);e.target.value=''};
@@ -596,53 +678,59 @@ addEventListener('dragleave',()=>{dragN=Math.max(0,dragN-1);if(!dragN)dz.classLi
 addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>{e.preventDefault();dragN=0;dz.classList.remove('on');if(e.dataTransfer?.files?.length)addFiles(e.dataTransfer.files)});
 
-/* ---------- Google Drive ---------- */
+/* ---------- Google Drive: chỉ tải file mới hoặc vừa sửa ---------- */
 function b64(res){for(const b of res.content||[]){if(b&&b.resource&&typeof b.resource.blob==='string')return b.resource.blob;if(b&&typeof b.blob==='string')return b.blob;if(b&&b.type==='image'&&typeof b.data==='string')return b.data}
  const p=res.payload,ok=s=>typeof s==='string'&&s.length>200&&/^[A-Za-z0-9+/=\r\n]+$/.test(s.slice(0,400));if(ok(p))return p;if(p&&typeof p==='object')for(const k of['content','data','base64','blob','fileContent'])if(ok(p[k]))return p[k];
  throw new Error('Drive không trả về nội dung file')}
 function bytes(s){const bin=atob(s.replace(/\s/g,'')),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
 const ERR={server_not_connected:'Chưa thêm Google Drive: vào claude.ai › Settings › Connectors để thêm, hoặc nạp file Excel.',needs_reauth:'Kết nối Google Drive đã hết hạn: kết nối lại trong claude.ai › Settings › Connectors.',selection_required:'Có nhiều kết nối Google Drive: chọn một kết nối trong hộp thoại của Claude rồi bấm Thử lại.',not_in_manifest:'Trang chưa được phép dùng Google Drive. Bấm Thử lại để cho phép.',approval_required:'Cần anh cho phép trang dùng Google Drive. Bấm Thử lại.',consent_required:'Cần anh cho phép trang dùng Google Drive. Bấm Thử lại.',blocked_by_policy:'Tổ chức đang chặn Google Drive cho trang này. Dùng nạp file Excel.',server_unavailable:'Google Drive chưa phản hồi. Thử lại sau ít phút.',not_granted:'Chế độ xem này không gọi được Google Drive. Dùng nạp file Excel.',capability_disabled:'Chế độ xem này không gọi được Google Drive. Dùng nạp file Excel.'};
-async function getMcp(){if(!window.claude||!window.claude.use){for(let i=0;i<8&&!(window.claude&&window.claude.use);i++)await sleep(200)}if(!(window.claude&&window.claude.use))return null;try{return await window.claude.use('mcp')}catch(e){return null}}
+async function getMcp(){if(!(window.claude&&window.claude.use))return null;try{return await window.claude.use('mcp')}catch(e){return null}}
 let busy=false;
-async function driveLoad(){
- if(busy)return;busy=true;$('#btnDrive').disabled=true;
+async function driveLoad(auto){
+ if(busy)return;busy=true;$('#btnDrive').disabled=true;const hadData=months().length>0;
  try{
-  setMsg('Đang kết nối Google Drive…');const mcp=await getMcp();
-  if(!mcp){setMsg(S.src.length?'Không gọi được Google Drive ở chế độ xem này: đang dùng dữ liệu đã nạp trước. Có thể nạp file Excel mới.':'Mở ngoài Claude nên không tự lấy được từ Google Drive: kéo-thả hoặc chọn file Excel.');if(!S.mode&&S.src.length)S.mode='cache';renderSrc();return}
+  if(!auto||!hadData)setMsg('Đang kiểm tra Google Drive…');const mcp=await getMcp();
+  if(!mcp){if(!hadData)setMsg(window.claude?'Chế độ xem này không gọi được Google Drive: kéo-thả hoặc chọn file Excel.':'Mở ngoài Claude nên không tự lấy được từ Google Drive: kéo-thả hoặc chọn file Excel.');else if(!auto)setMsg('Chế độ xem này không gọi được Google Drive.',true);return}
   const call=async(tool,input)=>{try{return await mcp.callTool(DRIVE,tool,input)}catch(e){if(e&&e.retryable){await sleep((e.retryAfterMs||1500)+Math.random()*800);return mcp.callTool(DRIVE,tool,input)}throw e}};
   const mt=`(mimeType = '${XLSXMT}' or mimeType = '${GSMT}')`;
-  setMsg('Đang tìm file Bảng kê và DSMT trên Drive…');prog(.05);
   const r1=await call('search_files',{query:`title contains 'BẢNG KÊ' and ${mt} and trashed = false`,orderBy:'modifiedTime desc',pageSize:30,excludeContentSnippets:true});
   const bk=((r1.payload&&r1.payload.files)||[]).filter(f=>!/^~\$/.test(f.title||'')&&!/team|khác|khac/i.test(f.title||''));
-  if(!bk.length)throw{code:'_nofile',message:'Không thấy file "BẢNG KÊ" nào trên Drive.'};
-  const pickF=[bk[0]],full=bk.find(f=>/full/i.test(f.title));if(full&&full.id!==bk[0].id)pickF.push(full);
+  const cand=[];if(bk[0])cand.push(bk[0]);const full=bk.find(f=>/full/i.test(f.title));if(full&&(!bk[0]||full.id!==bk[0].id))cand.push(full);
   const r2=await call('search_files',{query:`title contains 'DSMT' and ${mt} and trashed = false`,orderBy:'modifiedTime desc',pageSize:40,excludeContentSnippets:true});
   const dm={};for(const f of((r2.payload&&r2.payload.files)||[])){if(/^~\$/.test(f.title||'')||(f.fileSize&&+f.fileSize<2000))continue;const m=monthFromName(f.title,Date.parse(f.modifiedTime));if(m&&(!dm[m]||Date.parse(f.modifiedTime)>Date.parse(dm[m].modifiedTime)))dm[m]=f}
+  const todo=cand.filter(f=>S.seen[f.id]!==f.modifiedTime);
   const dl=async f=>{const inp={fileId:f.id};if(f.mimeType===GSMT)inp.exportMimeType=XLSXMT;return bytes(b64(await call('download_file_content',inp)))};
-  const steps=pickF.length+Object.keys(dm).length;let k=0;const keepIds=new Set();
-  for(const f of pickF){setMsg(`Đang tải ${f.title}…`);prog(.1+.85*k/steps);const u=await dl(f);await sleep(20);ingest(u,{id:'drive:'+f.id,name:f.title,asOf:Date.parse(f.modifiedTime)||Date.now(),origin:'drive'});keepIds.add('drive:'+f.id);k++}
-  const ms=months(),minM=ms.length?ms[0]:0;
-  for(const m of Object.keys(dm).map(Number).sort((a,b)=>b-a)){if(m<minM){k++;continue}const f=dm[m];setMsg(`Đang tải ${f.title}…`);prog(.1+.85*k/steps);try{ingest(await dl(f),{id:'drive:'+f.id,name:f.title,asOf:Date.parse(f.modifiedTime)||Date.now(),origin:'drive'});keepIds.add('drive:'+f.id)}catch(e){console.warn(f.title,e)}k++}
-  S.src=S.src.filter(s=>s.origin!=='drive'||keepIds.has(s.id));rebuild();
-  S.mode='drive';S.loadedAt=Date.now();prog(null);await save();setMsg('');S.month=null;render();
- }catch(e){prog(null);const code=e&&e.code;const t=ERR[code]||(code==='tool_error'?'Google Drive báo lỗi: '+(e.message||''):code==='_nofile'?e.message:`Không tải được từ Google Drive (${code||e.message||'lỗi'}). Có thể nạp file Excel thay thế.`);setMsg(t,true,driveLoad);if(S.src.length&&!S.mode)S.mode='cache';renderSrc()}
+  const got=[];let k=0;
+  for(const f of todo){setMsg(`Có file mới trên Drive, đang tải ${f.title}…`);prog(.05+.8*k/Math.max(1,todo.length+3));const u=await dl(f);await sleep(20);ingest(u,{id:'drive:'+f.id,name:f.title,asOf:Date.parse(f.modifiedTime)||Date.now(),origin:'drive'});S.seen[f.id]=f.modifiedTime;got.push(f.title);k++}
+  const ms=months(),minM=ms.length?ms[0]:0;const dt=Object.values(dm).filter(f=>{const m=monthFromName(f.title,Date.parse(f.modifiedTime));return m>=minM&&S.seen[f.id]!==f.modifiedTime});
+  for(const f of dt){setMsg(`Đang tải ${f.title}…`);prog(.05+.8*k/Math.max(1,todo.length+dt.length));try{ingest(await dl(f),{id:'drive:'+f.id,name:f.title,asOf:Date.parse(f.modifiedTime)||Date.now(),origin:'drive'});S.seen[f.id]=f.modifiedTime;got.push(f.title)}catch(e){console.warn(f.title,e)}k++}
+  S.driveAt=Date.now();
+  if(got.length){S.loadedAt=Date.now();const r=await persist();prog(null);S.mode=r==='db'?'db':'drive';S.month=null;render();setMsg(`Đã cập nhật từ Drive: ${got.join(' · ')}.${saveNote(r)}`,false,null,true)}
+  else{prog(null);if(!hadData&&!cand.length)throw{code:'_nofile',message:'Không thấy file "BẢNG KÊ" nào trên Drive.'};renderSrc();setMsg('Đã kiểm tra Google Drive: không có file mới, dữ liệu đang là bản mới nhất.',false,null,true)}
+ }catch(e){prog(null);const code=e&&e.code;const t=ERR[code]||(code==='tool_error'?'Google Drive báo lỗi: '+(e.message||''):code==='_nofile'?e.message:`Không tải được từ Google Drive (${code||e.message||'lỗi'}).${hadData?' Đang dùng dữ liệu đã lưu.':' Có thể nạp file Excel thay thế.'}`);setMsg(t,true,()=>driveLoad(false));renderSrc()}
  finally{busy=false;$('#btnDrive').disabled=false}
 }
-$('#btnDrive').onclick=driveLoad;
+$('#btnDrive').onclick=()=>driveLoad(false);
 
 /* ---------- điều hướng ---------- */
 function route(){const h=location.hash.slice(1);S.view=VIEWS.includes(h)?h:'tong-quan';if(S.M)renderView()}
 addEventListener('hashchange',route);
-$('#selMonth').onchange=e=>{S.month=+e.target.value;S.custAll=false;render()};
+$('#selPeriod').onchange=e=>{if(S.pt==='Y')S.year=+e.target.value;else S.month=+e.target.value;S.custAll=false;render()};
+document.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{S.pt=b.dataset.pt;try{localStorage.setItem('apollo-mb-pt',S.pt)}catch(e){}if(S.pt==='Y'&&S.M)S.year=S.M.y;S.custAll=false;render()});
 document.querySelectorAll('[data-trend]').forEach(b=>b.onclick=()=>{S.trend=b.dataset.trend;drawTrend(S.M)});
 document.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>{S.cs=b.dataset.cs;vCust(S.M)});
 $('#nvTeam').onchange=()=>vNV(S.M);$('#nvSearch').oninput=()=>vNV(S.M);$('#nvFlag').onchange=()=>vNV(S.M);
 $('#custSearch').oninput=()=>vCust(S.M);$('#custCh').onchange=()=>vCust(S.M);$('#custMore').onclick=()=>{S.custAll=!S.custAll;vCust(S.M)};
-window.__dash={S,ingest,render,model,months};
+window.__dash={S,ingest,render,model,months,persist,compact};
 
-(async()=>{route();
- try{const c=await idbGet('state');if(c&&c.src&&c.src.length){S.src=c.src;S.loadedAt=c.loadedAt;S.mode='cache';rebuild()}}catch(e){}
- render();await driveLoad()})();
+(async()=>{route();setMsg('Đang mở dữ liệu đã lưu…');
+ await caps();let ok=false;
+ if(DB){try{ok=await dbLoad();if(ok)S.mode='db'}catch(e){setMsg(`Chưa đọc được dữ liệu lưu trong artifact (${(e&&(e.code||e.message))||'lỗi'}).`,true)}}
+ if(!ok){try{const c=await idbGet('state');if(c&&c.src&&c.src.length){S.src=c.src;S.loadedAt=c.loadedAt;S.seen=c.seen||{};S.mode='cache';rebuild();ok=true}}catch(e){}}
+ render();if(ok)setMsg('');
+ await driveLoad(true);
+ if(ok&&DB&&canW!==false&&S.mode==='cache'&&months().length){const r=await persist();if(r==='db'){S.mode='db';renderSrc()}}
+})();
 }
 </script>
 </body>

@@ -6,7 +6,9 @@ File dùng: `apollo-mb-dashboard.html` — 1 file HTML độc lập, mở trực
 - **Google Drive** (khi chạy như artifact trong Claude): mỗi lần mở, trang tự tìm
   - file `BẢNG KÊ` sửa gần nhất (bán hàng tháng hiện tại) và file `BẢNG KÊ - FULL` (lịch sử nhiều tháng),
   - các file `DSMT _Tx.yyyy` (target theo tháng, lấy bản sửa gần nhất của mỗi tháng).
-- **Kéo-thả / chọn file Excel**: dùng khi mở ngoài Claude hoặc khi muốn nạp file khác. Dữ liệu đã nạp được lưu trong trình duyệt của người xem (IndexedDB), không gửi đi đâu.
+- **Kéo-thả / chọn file Excel**: dùng khi mở ngoài Claude hoặc khi muốn nạp file khác.
+- **Chỉ nạp 1 lần**: khi chạy như artifact, dữ liệu đã nạp được lưu trong kho dữ liệu của artifact (ai được chia sẻ artifact đều xem được; chỉ chủ sở hữu và Editor ghi được). Mỗi lần mở, trang đọc dữ liệu đã lưu rồi kiểm tra Drive, chỉ tải file mới hoặc vừa sửa. Mở ngoài Claude thì dữ liệu lưu trong trình duyệt (IndexedDB).
+- **Kỳ xem**: Tháng hoặc Cả năm (lũy kế; % hoàn thành chỉ so trên các tháng có DSMT).
 
 ## Quy tắc tính
 - Thực tế = cột `SLQĐ` (thùng), khu vực Miền Bắc; doanh thu = cột `Doanh thu`.
