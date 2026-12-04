@@ -128,6 +128,7 @@ select,.inp{min-height:40px;border:1px solid var(--rule);border-radius:7px;paddi
 .tbl tr.team td{background:var(--hover);font-weight:700}
 .tbl tr.sh td{font:italic 700 16px var(--fs);padding-top:14px;border-bottom:1px solid var(--rule2)}
 .tbl small{display:block;color:var(--ink2);font-size:12.5px}
+.tbl small.pos{color:var(--green);font-weight:600}.tbl small.neg{color:var(--red);font-weight:600}.tbl small.wrn{color:var(--amber);font-weight:600}
 .sticky td:first-child,.sticky th:first-child{position:sticky;left:0;background:var(--paper);z-index:1;white-space:nowrap}
 .sticky tr.team td:first-child,.sticky tr.tot td:first-child{background:var(--hover)}
 .rb .sticky td:first-child,.rb .sticky th:first-child{background:var(--bg)}
@@ -460,7 +461,7 @@ const LC=new Map();function lite(m){if(LC.has(m))return LC.get(m);const s=pick(m
 function model(ms,pt){
  const isY=pt==='Y',mL=ms[ms.length-1],now=new Date(),tI=ymd(now.getFullYear(),now.getMonth()+1,now.getDate()),TT=teamT(mL);
  const ga={},gd={},gm={},gt={};for(const g of G10){ga[g]=0;gd[g]=0;gm[g]=0;gt[g]=0}
- const nv=new Map(),ch={},cu=new Map(),ctg={},chT={},dowNv={},dowTgNv={},per=[],gc={},rec=new Map();for(const g of G10)gc[g]=0;let dtAll=0,dowAct=0,dowActM=0,dowTg=0;
+ const nv=new Map(),ch={},cu=new Map(),ctg={},chT={},chTg={},dowNv={},dowTgNv={},per=[],gc={},rec=new Map();for(const g of G10)gc[g]=0;let dtAll=0,dowAct=0,dowActM=0,dowTg=0;
  const nvGet=(k,name)=>{let a=nv.get(k);if(!a){a={k,name:'',g:{},gm:{},tv:{},t:0,tm:0,dt:0,hasT:false};nv.set(k,a)}if(!a.name&&name)a.name=name;return a};
  for(const m of ms){
   const y=Math.floor(m/100),mo=m%100,N=dim(y,mo),ss=pick(m,'rows'),rows=ss?ss.byM.rows[m]||[]:[],ds=pick(m,'dow'),dow=ds?ds.byM.dow[m]||[]:[],T=S.tg[m]||null;
@@ -470,15 +471,15 @@ function model(ms,pt){
   if(T){for(const g of G10){const v=(T.total[g]||0)*w;gt[g]+=v;P.tg+=v}
    for(const k in T.nv){const o=T.nv[k],a=nvGet(k,o.name);a.hasT=true;for(const g of G10)a.tv[g]=(a.tv[g]||0)+(o.v[g]||0)*w;if(o.v.Dow)dowTgNv[k]=(dowTgNv[k]||0)+o.v.Dow*w}
    dowTg+=(T.total.Dow||0)*w;
-   for(const c of T.cust){const o=ctg[c.k]||(ctg[c.k]={tg:0,name:c.name});o.tg+=sumG(c.v)*w}
-   for(const c in T.ch)chT[c]=(chT[c]||0)+T.ch[c]*w}
+   for(const c of T.cust){const o=ctg[c.k]||(ctg[c.k]={tg:0,name:c.name,gv:{}});o.tg+=sumG(c.v)*w;for(const g of G10)o.gv[g]=(o.gv[g]||0)+(c.v[g]||0)*w;const q=chTg[c.cls]||(chTg[c.cls]={});for(const g of G10)q[g]=(q[g]||0)+(c.v[g]||0)*w}
+   for(const c in T.ch)chT[c]=(chT[c]||0)+T.ch[c]*w;for(const k in T.nv)if(T.nv[k].duAn){const q=chTg['Dự Án']||(chTg['Dự Án']={});for(const g of G10)q[g]=(q[g]||0)+(T.nv[k].v[g]||0)*w}}
   for(const r of rows){const day=r.d%100,wi=day<=7?0:day<=14?1:day<=21?2:3;dtAll+=r.dt;P.dt+=r.dt;P.ddt[day]+=r.dt;
    const a=nvGet(key(r.nv)||'_',r.nv);a.dt+=r.dt;
-   const c=ch[r.ch]||(ch[r.ch]={t:0,tm:0,dt:0});c.dt+=r.dt;
-   const ck=key(r.kh)||'_';let u=cu.get(ck);if(!u){u={k:ck,name:r.kh||'(Không rõ)',t:0,tm:0,dt:0,chs:{},nvs:{},last:0,mo:{}};cu.set(ck,u)}u.dt+=r.dt;if(r.d>u.last)u.last=r.d;u.mo[m]=1;if(m===mL){const rk=r.d+'|'+ck;let q=rec.get(rk);if(!q){q={d:r.d,k:ck,kh:r.kh,nv:r.nv,ch:r.ch,t:0,dt:0};rec.set(rk,q)}q.dt+=r.dt;if(r.g)q.t+=r.t}u.chs[r.ch]=(u.chs[r.ch]||0)+Math.abs(r.dt)+1;if(r.nv)u.nvs[r.nv]=(u.nvs[r.nv]||0)+1;
+   const c=ch[r.ch]||(ch[r.ch]={t:0,tm:0,dt:0,g:{},gm:{},gd:{}});c.dt+=r.dt;
+   const ck=key(r.kh)||'_';let u=cu.get(ck);if(!u){u={k:ck,name:r.kh||'(Không rõ)',t:0,tm:0,dt:0,chs:{},nvs:{},last:0,mo:{},g:{},gm:{},gd:{}};cu.set(ck,u)}u.dt+=r.dt;if(r.d>u.last)u.last=r.d;u.mo[m]=1;if(m===mL){const rk=r.d+'|'+ck;let q=rec.get(rk);if(!q){q={d:r.d,k:ck,kh:r.kh,nv:r.nv,ch:r.ch,t:0,dt:0};rec.set(rk,q)}q.dt+=r.dt;if(r.g)q.t+=r.t}u.chs[r.ch]=(u.chs[r.ch]||0)+Math.abs(r.dt)+1;if(r.nv)u.nvs[r.nv]=(u.nvs[r.nv]||0)+1;
    if(!r.g)continue;
-   gc[r.g]++;ga[r.g]+=r.t;gd[r.g]+=r.dt;P.ga[r.g]+=r.t;P.act+=r.t;a.g[r.g]=(a.g[r.g]||0)+r.t;a.t+=r.t;c.t+=r.t;u.t+=r.t;P.daily[day]+=r.t;P.wk[wi]+=r.t;
-   if(T){gm[r.g]+=r.t;P.actM+=r.t;a.gm[r.g]=(a.gm[r.g]||0)+r.t;a.tm+=r.t;c.tm+=r.t;u.tm+=r.t}}
+   gc[r.g]++;ga[r.g]+=r.t;gd[r.g]+=r.dt;P.ga[r.g]+=r.t;P.act+=r.t;a.g[r.g]=(a.g[r.g]||0)+r.t;a.t+=r.t;c.t+=r.t;c.g[r.g]=(c.g[r.g]||0)+r.t;c.gd[r.g]=(c.gd[r.g]||0)+r.dt;u.t+=r.t;u.g[r.g]=(u.g[r.g]||0)+r.t;u.gd[r.g]=(u.gd[r.g]||0)+r.dt;P.daily[day]+=r.t;P.wk[wi]+=r.t;
+   if(T){gm[r.g]+=r.t;P.actM+=r.t;a.gm[r.g]=(a.gm[r.g]||0)+r.t;a.tm+=r.t;c.tm+=r.t;u.tm+=r.t;c.gm[r.g]=(c.gm[r.g]||0)+r.t;u.gm[r.g]=(u.gm[r.g]||0)+r.t}}
   for(const r of dow){dowAct+=r.dt;const k=key(r.nv)||'_',o=dowNv[k]||(dowNv[k]={name:S.names[k]||r.nv||'(Không rõ)',dt:0,dtm:0});o.dt+=r.dt;if(T&&T.total.Dow){o.dtm+=r.dt;dowActM+=r.dt}}
   per.push(P)}
  for(const k in dowTgNv)if(!dowNv[k])dowNv[k]={name:S.names[k]||k,dt:0,dtm:0};
@@ -489,10 +490,10 @@ function model(ms,pt){
  const tm=new Map();for(const p of nvl){let x=tm.get(p.team);if(!x){x={name:p.team,mem:[],g:{},gm:{},tv:{},t:0,tm:0,dt:0};tm.set(p.team,x)}x.mem.push(p);x.t+=p.t;x.tm+=p.tm;x.dt+=p.dt;for(const g of G10){x.g[g]=(x.g[g]||0)+(p.g[g]||0);x.gm[g]=(x.gm[g]||0)+(p.gm[g]||0);x.tv[g]=(x.tv[g]||0)+(p.tv[g]||0)}}
  if(!isY&&P0.T)for(const x of tm.values()){const b=P0.T.team[key(x.name)];if(b)for(const g of G10)x.tv[g]=b.v[g]||0}
  const teams=[...tm.values()];for(const x of teams){x.tg=sumG(x.tv);x.mem.sort((a,b)=>b.tg-a.tg||b.t-a.t)}
- const cust=[...cu.values()].map(u=>{const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1])[0],c=top(u.chs),n=top(u.nvs),T=ctg[u.k];return{...u,name:tcase(T&&!/^kh[aá]ch/i.test(T.name)?T.name:u.name),ch:c?c[0]:'',nv:n?n[0]:'',tg:T?T.tg:null}});
+ const cust=[...cu.values()].map(u=>{const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1])[0],c=top(u.chs),n=top(u.nvs),T=ctg[u.k];return{...u,name:tcase(T&&!/^kh[aá]ch/i.test(T.name)?T.name:u.name),ch:c?c[0]:'',nv:n?n[0]:'',tg:T?T.tg:null,tgv:T?T.gv:null}});
  let mm={};if(!isY){const P=P0,cum=[0];for(let d=1;d<=P.cut;d++)cum[d]=cum[d-1]+P.daily[d];const expA=[0];let w=0;for(let d=1;d<=P.N;d++){if(isWD(P.y,P.mo,d))w++;expA[d]=P.totWD?tg*w/P.totWD:0}
   const remWD=P.totWD-P.elWD,pace=P.elWD?act/P.elWD:0;mm={cum,expA,remWD,pace,fc:act+pace*remWD,need:remWD?Math.max(0,tg-act)/remWD:0,wkWD:[[1,7],[8,14],[15,21],[22,P.N]].map(([a,b])=>wdc(P.y,P.mo,a,b))}}
- return{isY,ms,per,P0,m:mL,y:P0.y,mo:P0.mo,N:P0.N,cut:P0.cut,last:P0.last,totWD:P0.totWD,elWD:P0.elWD,exp:isY?1:P0.exp,done:!isY&&P0.done,ga,gd,gm,gt,act,actM,tg,dtAll,nvl,teams,ch,chT,cust,dowAct,dowActM,dowTg,dowNv,dowTgNv,tgMs:per.filter(p=>p.T).map(p=>p.m),wk:P0.wk,gc,recent:[...rec.values()].sort((a,b)=>b.d-a.d||b.dt-a.dt).slice(0,14).map(q=>({...q,kh:ctg[q.k]&&!/^kh[aá]ch/i.test(ctg[q.k].name)?ctg[q.k].name:q.kh})),...mm};
+ return{isY,ms,per,P0,m:mL,y:P0.y,mo:P0.mo,N:P0.N,cut:P0.cut,last:P0.last,totWD:P0.totWD,elWD:P0.elWD,exp:isY?1:P0.exp,done:!isY&&P0.done,ga,gd,gm,gt,act,actM,tg,dtAll,nvl,teams,ch,chT,chTg,cust,dowAct,dowActM,dowTg,dowNv,dowTgNv,tgMs:per.filter(p=>p.T).map(p=>p.m),wk:P0.wk,gc,recent:[...rec.values()].sort((a,b)=>b.d-a.d||b.dt-a.dt).slice(0,14).map(q=>({...q,kh:ctg[q.k]&&!/^kh[aá]ch/i.test(ctg[q.k].name)?ctg[q.k].name:q.kh})),...mm};
 }
 function st(p,e){if(p==null||!isFinite(p))return{c:'',i:'',l:''};const r=e>0?p/e:p;return r>=1?{c:'good',i:'●',l:e<1?'Đúng nhịp':'Đạt'}:r>=.85?{c:'warn',i:'◆',l:e<1?'Sát nhịp':'Gần đạt'}:{c:'bad',i:'▼',l:e<1?'Chậm nhịp':'Chưa đạt'}}
 function flag(a,t,e){if(!t)return a>0?{c:'info',i:'◇',l:'Không có target'}:null;const x=t*(e||1),r=a/x;if(r>=1.3&&a-x>=20)return{c:'up',i:'▲',l:'Vượt bất thường'};if(r<=.6&&x-a>=20)return{c:'down',i:'▼',l:'Hụt bất thường'};return null}
@@ -502,7 +503,7 @@ function cellH(a,t,e){if(!t&&!a)return'<div class="cell"><small>–</small></div
 function niceTicks(max,n){const raw=max/n,p=10**Math.floor(Math.log10(raw||1)),step=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=raw)||p*10,top=Math.ceil(max/step)*step,arr=[];for(let v=0;v<=top+1e-9;v+=step)arr.push(v);return{top:top||1,arr}}
 
 /* ---------- giao diện ---------- */
-Object.assign(S,{ovC:'pace',rp:'I',rpInit:null,sk:{page:0},cl:{sort:'t',dir:-1,page:0},planR:'g',planY:null,AL:[],userName:'',xl:{},pending:null,driveAt:S.driveAt||null});
+Object.assign(S,{ks:null,ovC:'pace',rp:'I',rpInit:null,sk:{page:0},cl:{sort:'t',dir:-1,page:0},planR:'g',planY:null,AL:[],userName:'',xl:{},pending:null,driveAt:S.driveAt||null});
 const IC={grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',team:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',user:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',box:'M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8',store:'M3 9l1.5-5h15L21 9M3 9h18v11H3zM9 20v-6h6v6',target:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',report:'M3 3v18h18M7 16v-5M12 16V8M17 16v-8',book:'M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4zM9 9h6M9 13h6',db:'M12 8c4.4 0 8-1.3 8-3s-3.6-3-8-3-8 1.3-8 3 3.6 3 8 3zM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',help:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01',search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',refresh:'M23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15',bell:'M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0',menu:'M3 6h18M3 12h18M3 18h18',upload:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12',excel:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 13l5 5M14 13l-5 5',print:'M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z',right:'M9 18l6-6-6-6',left:'M15 18l-6-6 6-6',down:'M12 5v14M19 12l-7 7-7-7',trend:'M23 6l-9.5 9.5-5-5L1 18',cash:'M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',cal:'M3 4h18v18H3zM16 2v4M8 2v4M3 10h18',flag:'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7',pie:'M21.2 15.9A10 10 0 1 1 8 2.8M22 12A10 10 0 0 0 12 2v10z'};
 const icon=(n,c)=>`<svg class="i ${c||''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]||''}"/></svg>`;
 const GCOL={'Apollo':'var(--c1)','Foam':'var(--c2)','Alusil Plus N5':'var(--c3)','Alusil':'var(--c4)','Aposil':'var(--c5)','Bond':'var(--c6)','Foam B1':'var(--c7)','Keo Ép Góc':'var(--c8)','Sanitary':'var(--c9)','A68+A79':'var(--c10)'};
@@ -724,17 +725,43 @@ function vMix(M){const sec=$('#v-nhom-hang');
 }
 
 /* Khách hàng & kênh */
+const KG=[['Apollo',['Apollo']],['Fighting',FIGHT],['Foam',['Foam']],['Bond',['Bond']],['Foam B1',['Foam B1']],['Keo Ép Góc',['Keo Ép Góc']],['Sanitary',['Sanitary']],['A68+A79',['A68+A79']]];
+const kgV=(o,gs)=>{let s=0;if(o)for(const g of gs)s+=o[g]||0;return s};
+const kgCol=l=>l==='Fighting'?'var(--c3)':GCOL[l];
+const fPart=(o,gs)=>gs.length>1?'<br>'+gs.map(g=>`${esc(g)}: ${fN((o&&o[g])||0)}`).join('<br>'):'';
 function vKenh(M){const sec=$('#v-kenh');
- if(!sec.dataset.init){sec.innerHTML=ph('Khách hàng &amp; kênh','Cơ cấu Đại Lý / Trực Tiếp / Dự Án và khách hàng lớn nhất',PER)+`<div class="pn"><h3>${icon('store')}Cơ cấu theo kênh</h3><p class="note">Nhôm Kính - Thi Công tính vào Trực Tiếp. Target kênh: Đại Lý và Trực Tiếp theo cột Phân Loại sheet Chi tiết MB, Dự Án theo target Team Dự án.</p><div id="chMix"></div><div class="chs" id="chCards"></div></div><div class="pn"><div class="pnh"><div><h3>${icon('book')}Top khách hàng</h3><p class="note" id="custNote"></p></div><div class="seg" role="group" aria-label="Xếp theo"><button type="button" data-cs="t">Theo thùng</button><button type="button" data-cs="dt">Theo doanh thu</button></div></div><div class="filters"><input class="inp" type="search" id="custSearch" placeholder="Tìm khách hàng…" aria-label="Tìm khách hàng"><select id="custCh" aria-label="Lọc kênh"><option value="">Tất cả kênh</option>${CH3.map(c=>`<option>${c}</option>`).join('')}</select></div><div class="scroll"><table class="tbl" id="tblCust"></table></div><p><button class="btn" id="custMore" type="button">Xem tất cả</button></p></div>`;sec.dataset.init=1;$('#custSearch').oninput=()=>vKenh(S.M);$('#custCh').onchange=()=>vKenh(S.M);$('#custMore').onclick=()=>{S.custAll=!S.custAll;vKenh(S.M)}}
- const tt=CH3.reduce((s,c)=>s+(M.ch[c]?M.ch[c].t:0),0)||1,td=CH3.reduce((s,c)=>s+(M.ch[c]?M.ch[c].dt:0),0)||1;
+ if(!sec.dataset.init){sec.innerHTML=ph('Khách hàng &amp; kênh','Cơ cấu Đại Lý / Trực Tiếp / Dự Án, chi tiết nhóm hàng và khách hàng lớn nhất',PER+`<div class="seg" role="group" aria-label="Đơn vị"><button type="button" data-cs="t">Thùng</button><button type="button" data-cs="dt">Doanh thu</button></div><button class="btn" type="button" data-act="xl" data-x="kenh">${icon('excel')}Xuất Excel</button>`)+`<div class="pn"><h3>${icon('store')}Cơ cấu theo kênh</h3><p class="note">Nhôm Kính - Thi Công tính vào Trực Tiếp. Target kênh: Đại Lý và Trực Tiếp theo cột Phân Loại sheet Chi tiết MB, Dự Án theo target Team Dự án.</p><div id="chMix"></div><div class="chs" id="chCards"></div></div>
+<div class="pn"><div class="pnh"><h3>${icon('box')}Chi tiết nhóm hàng theo kênh</h3><small id="kgU"></small></div><p class="note" id="kgNote"></p><div class="scroll"><table class="tbl sticky" id="tblKG"></table></div></div>
+<div class="pn"><div class="pnh"><div><h3>${icon('book')}Khách hàng theo nhóm hàng</h3><p class="note" id="custNote"></p></div></div><div class="filters"><input class="inp" type="search" id="custSearch" placeholder="Tìm khách hàng, NVKD…" aria-label="Tìm khách hàng"><select id="custCh" aria-label="Lọc kênh"><option value="">Tất cả kênh</option>${CH3.map(c=>`<option>${c}</option>`).join('')}</select></div><div class="scroll"><table class="tbl sticky" id="tblCust"></table></div><p><button class="btn" id="custMore" type="button">Xem tất cả</button></p></div>`;sec.dataset.init=1;$('#custSearch').oninput=()=>vKenh(S.M);$('#custCh').onchange=()=>vKenh(S.M);$('#custMore').onclick=()=>{S.custAll=!S.custAll;vKenh(S.M)}}
+ const U=S.cs==='dt'?'dt':'t',tt=CH3.reduce((s,c)=>s+(M.ch[c]?M.ch[c].t:0),0)||1,td=CH3.reduce((s,c)=>s+(M.ch[c]?M.ch[c].dt:0),0)||1;
+ document.querySelectorAll('[data-cs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cs===U));
  const seg=(f,tot,lbl)=>`<div class="note" style="margin:10px 0 0">${lbl}</div><div class="segbar" role="img" aria-label="${esc(lbl)}">${CH3.map(c=>{const v=M.ch[c]?M.ch[c][f]:0,p=v/tot;return p>0?`<div style="flex:${p} 1 0;background:${CHC[c]}" data-tip="${esc(`<b>${c}</b><br>${f==='t'?fN(v)+' thùng':fTy(v)} · ${fP(p)}`)}">${p>=.08?fP(p):''}</div>`:''}).join('')}</div>`;
  $('#chMix').innerHTML=`<div class="legend">${CH3.map(c=>`<span><i class="sw" style="background:${CHC[c]}"></i>${c}</span>`).join('')}</div>`+seg('t',tt,'Tỷ trọng theo thùng')+seg('dt',td,'Tỷ trọng theo doanh thu');
- $('#chCards').innerHTML=CH3.map(c=>{const o=M.ch[c]||{t:0,tm:0,dt:0},t=M.chT[c]||0;return`<div class="acard" style="--tc:${CHC[c]}"><div class="ah"><div><b>${c}</b><small>${fP(o.t/tt)} sản lượng · ${fP(o.dt/td)} doanh thu</small></div></div><div class="big">${fN(o.t)}<small>thùng</small></div><div class="as">Target ${M.isY?'lũy kế ':''}${t?fN(t):'–'} · ${t?pcH(o.tm/t,M.exp):'chưa có target'}</div><div class="am"><div><small>Doanh thu</small><b>${fTy(o.dt)}</b></div><div><small>Khách hàng</small><b>${fN(M.cust.filter(x=>x.ch===c).length)}</b></div><div><small>Còn thiếu</small><b>${t?fN(Math.max(0,t-o.tm)):'–'}</b></div></div></div>`}).join('');
- const q=key($('#custSearch').value),cf=$('#custCh').value,f=S.cs;document.querySelectorAll('[data-cs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cs===f));
- const list=M.cust.filter(c=>(!q||key(c.name).includes(q))&&(!cf||c.ch===cf)).sort((a,b)=>b[f]-a[f]),total=list.length,show=S.custAll?list:list.slice(0,20),mx=Math.max(...show.map(c=>c[f]),1);
- $('#custNote').textContent=`${fN(M.cust.length)} khách hàng có phát sinh ${M.isY?`trong năm ${M.y}`:'trong tháng'}. Target theo sheet Chi tiết MB (khớp theo tên khách).`;
- $('#tblCust').innerHTML=`<thead><tr><th class="n">#</th><th>Khách hàng</th><th>Kênh</th><th>NVKD</th><th class="n">${M.isY?'Thùng cả năm':'Thùng'}</th><th style="min-width:100px"></th><th class="n">Doanh thu</th><th class="n">${M.isY?'Target lũy kế':'Target'}</th><th class="n">% đạt</th></tr></thead><tbody>`+show.map((c,i)=>`<tr><td class="n">${i+1}</td><td><span class="nm">${avH(c.name)}<span>${esc(c.name)}</span></span></td><td>${chPill(c.ch)}</td><td class="nw">${esc(S.names[key(c.nv)]||c.nv)}</td><td class="n">${fN(c.t)}</td><td>${barH(Math.max(0,c[f]),0,mx)}</td><td class="n">${fTy(c.dt)}</td><td class="n">${c.tg?fN(c.tg):'–'}</td><td class="n">${c.tg?pcH(c.tm/c.tg,M.exp):'–'}</td></tr>`).join('')+(total?'':'<tr><td colspan="9" class="note">Không có khách hàng phù hợp.</td></tr>')+'</tbody>';
+ $('#chCards').innerHTML=CH3.map(c=>{const o=M.ch[c]||{t:0,tm:0,dt:0,g:{}},t=M.chT[c]||0,top=KG.map(([l,gs])=>[l,kgV(o.g,gs)]).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>0).slice(0,3);return`<div class="acard" style="--tc:${CHC[c]}"><div class="ah"><div><b>${c}</b><small>${fP(o.t/tt)} sản lượng · ${fP(o.dt/td)} doanh thu</small></div></div><div class="big">${fN(o.t)}<small>thùng</small></div><div class="as">Target ${M.isY?'lũy kế ':''}${t?fN(t):'–'} · ${t?pcH(o.tm/t,M.exp):'chưa có target'}</div><div class="am">${top.map(([l,v])=>`<div><small>${esc(l)}</small><b>${fK2(v)}</b></div>`).join('')}</div></div>`}).join('');
+ /* kênh × nhóm hàng */
+ const tot={t:M.act,tm:M.actM,dt:sumG(M.gd),g:M.ga,gm:M.gm,gd:M.gd},tgTot=M.gt;
+ const cellK=(o,tg,gs,rowT,lbl)=>{if(U==='dt'){const v=kgV(o.gd,gs);return`<td class="n" data-tip="${esc(`<b>${esc(lbl)}</b><br>Doanh thu ${fTy(v)} · ${fP(rowT?v/rowT:0)} của kênh`)}">${v?fTy(v):'–'}<small>${v&&rowT?fP(v/rowT):''}</small></td>`}
+  const a=kgV(o.g,gs),am=kgV(o.gm,gs),t=kgV(tg,gs),tip=`<b>${esc(lbl)}</b><br>Thực tế ${fN(a)} thùng${t?`<br>Target ${fN(t)} · ${fP(am/t)}`:''}<br>${fP(rowT?a/rowT:0)} sản lượng của kênh${fPart(o.g,gs)}`;
+  if(!t)return`<td class="n" data-tip="${esc(tip)}">${a?fN(a):'–'}<small>${a&&rowT?fP(a/rowT):''}</small></td>`;
+  const s=st(am/t,M.exp);return`<td data-tip="${esc(tip)}"><div class="cell ${s.c}"><span class="p">${fN(a)}</span><small>${fP(am/t)} · tg ${fK2(t)}</small></div></td>`};
+ const rowK=(lbl,o,tg,cls)=>{const rT=U==='dt'?o.dt:o.t;return`<tr${cls?` class="${cls}"`:''}><td><b>${esc(lbl)}</b></td>${KG.map(([l,gs])=>cellK(o,tg,gs,rT,`${lbl} · ${l}`)).join('')}${cellK(o,tg,G10,rT,`${lbl} · tổng 10 nhóm`)}</tr>`};
+ $('#kgU').textContent=U==='dt'?'Đơn vị: doanh thu':'Đơn vị: thùng';
+ $('#kgNote').textContent=U==='dt'?'Mỗi ô: doanh thu, dưới là tỷ trọng trong kênh.':`Mỗi ô: thực tế (thùng), dưới là % hoàn thành và target của nhóm trong kênh; ô không có target ghi tỷ trọng trong kênh. Fighting = Aposil + Alusil + Alusil Plus N5. ${scopeNote(M)}`;
+ $('#tblKG').innerHTML=`<thead><tr><th>Kênh</th>${KG.map(([l])=>`<th class="n"><i class="sw" style="background:${kgCol(l)};width:9px;height:9px"></i> ${esc(l)}</th>`).join('')}<th class="n">Tổng 10 nhóm</th></tr></thead><tbody>${CH3.map(c=>rowK(c,M.ch[c]||{t:0,tm:0,dt:0,g:{},gm:{},gd:{}},M.chTg[c]||{})).join('')}${rowK('Tổng Miền Bắc',tot,tgTot,'tot')}</tbody>`;
+ /* khách hàng × nhóm hàng */
+ const q=key($('#custSearch').value),cf=$('#custCh').value,ks=S.ks,kgs=ks?(KG.find(x=>x[0]===ks)||[0,null])[1]:null;
+ const sv=c=>kgs?kgV(U==='dt'?c.gd:c.g,kgs):c[U];
+ const list=M.cust.filter(c=>(!q||key(c.name).includes(q)||key(S.names[key(c.nv)]||c.nv).includes(q))&&(!cf||c.ch===cf)).sort((a,b)=>sv(b)-sv(a)),total=list.length,show=S.custAll?list:list.slice(0,20);
+ $('#custNote').textContent=`${fN(M.cust.length)} khách hàng có phát sinh ${M.isY?`trong năm ${M.y}`:'trong tháng'}. ${U==='dt'?'Số trong ô là doanh thu.':'Số trong ô là thùng, dưới là % target của khách ở nhóm đó (target theo sheet Chi tiết MB).'} Bấm tiêu đề cột nhóm hàng để xếp theo nhóm đó.`;
+ const thK=(l,lb)=>`<th class="n${ks===l?' dn':''}" data-ks="${esc(l)}" style="cursor:pointer" title="Xếp theo ${esc(lb)}">${l==='__t'?'':`<i class="sw" style="background:${kgCol(l)};width:9px;height:9px"></i> `}${esc(lb)}${ks===l?' ↓':''}</th>`;
+ const cc=(c,gs,lbl)=>{if(U==='dt'){const v=kgV(c.gd,gs);return`<td class="n">${v?fTy(v):'–'}</td>`}const v=kgV(c.g,gs),tv=kgV(c.tgv,gs);if(!v&&!tv)return'<td class="n"><span class="na">–</span></td>';const p=tv?kgV(c.gm,gs)/tv:null,s=st(p,M.exp);
+  return`<td class="n" data-tip="${esc(`<b>${esc(c.name)} · ${esc(lbl)}</b><br>Thực tế ${fN(v)} thùng${tv?`<br>Target ${fN(tv)} · ${fP(p)}`:''}${fPart(c.g,gs)}`)}">${v?fN(v):'–'}${tv?`<small class="${s.c==='good'?'pos':s.c==='warn'?'wrn':'neg'}">${fP(p)}</small>`:''}</td>`};
+ $('#tblCust').innerHTML=`<thead><tr><th>Khách hàng</th><th>Kênh</th><th>NVKD</th>${KG.map(([l])=>thK(l,l)).join('')}<th class="n${!ks?' dn':''}" data-ks="" style="cursor:pointer">${U==='dt'?'Doanh thu':'Tổng thùng'}${!ks?' ↓':''}</th><th class="n">${M.isY?'Target lũy kế':'Target'}</th><th class="n">% đạt</th></tr></thead><tbody>`+show.map(c=>`<tr><td><span class="nm" title="${esc(c.name)}">${avH(c.name)}<span>${esc(shortN(c.name))}</span></span></td><td>${chPill(c.ch)}</td><td class="nw">${esc(S.names[key(c.nv)]||c.nv)}</td>${KG.map(([l,gs])=>cc(c,gs,l)).join('')}<td class="n"><b>${U==='dt'?fTy(c.dt):fN(c.t)}</b></td><td class="n">${c.tg?fN(c.tg):'–'}</td><td class="n">${c.tg?pcH(c.tm/c.tg,M.exp):'–'}</td></tr>`).join('')+(total?'':`<tr><td colspan="${KG.length+6}" class="note">Không có khách hàng phù hợp.</td></tr>`)+'</tbody>';
  const b=$('#custMore');b.hidden=total<=20;b.textContent=S.custAll?'Thu gọn top 20':`Xem tất cả ${fN(total)} khách hàng`;
+ const pl=M.isY?`${M.y}`:`${M.y}-${String(M.mo).padStart(2,'0')}`,mh=['Kênh'];KG.forEach(([l])=>mh.push(`${l} thùng`,`${l} target`,`${l} doanh thu`));mh.push('Tổng thùng','Tổng target','Tổng doanh thu');
+ const mrow=(lbl,o,tg)=>{const r=[lbl];KG.forEach(([l,gs])=>r.push(Math.round(kgV(o.g,gs)),Math.round(kgV(tg,gs))||'',Math.round(kgV(o.gd,gs))));r.push(Math.round(o.t),Math.round(sumG(tg))||'',Math.round(o.dt));return r};
+ const ch=['Khách hàng','Kênh','NVKD'];KG.forEach(([l])=>ch.push(`${l} thùng`,`${l} target`,`${l} doanh thu`));ch.push('Tổng thùng','Doanh thu','Target','% đạt');
+ S.xl.kenh={name:`Kenh-nhom-hang-${pl}`,sheets:[{n:'Kenh x nhom hang',aoa:[mh,...CH3.map(c=>mrow(c,M.ch[c]||{t:0,dt:0,g:{},gd:{}},M.chTg[c]||{})),mrow('Tổng Miền Bắc',tot,tgTot)]},{n:'Khach hang x nhom hang',aoa:[ch,...list.map(c=>{const r=[c.name,c.ch,S.names[key(c.nv)]||c.nv];KG.forEach(([l,gs])=>r.push(Math.round(kgV(c.g,gs)),Math.round(kgV(c.tgv,gs))||'',Math.round(kgV(c.gd,gs))));r.push(Math.round(c.t),Math.round(c.dt),c.tg?Math.round(c.tg):'',c.tg?c.tm/c.tg:'');return r})]}]};
 }
 
 /* Target & thực tế (lưới theo tháng) */
@@ -971,7 +998,7 @@ document.addEventListener('click',e=>{
   else if(act==='print')window.print();
   else if(act==='clear'){if(Date.now()-clearArm>5000){clearArm=Date.now();a.textContent='Bấm lần nữa để xoá';setTimeout(()=>{a.textContent='Xoá toàn bộ dữ liệu đã lưu'},5000)}else{clearArm=0;(async()=>{a.disabled=true;S.src=[];S.tg={};S.month=null;S.mode=null;S.loadedAt=null;S.seen={};S.M=null;rebuild();try{await dbClear()}catch(err){}await idbSet('state',null).catch(()=>{});a.disabled=false;a.textContent='Xoá toàn bộ dữ liệu đã lưu';render();setMsg('Đã xoá toàn bộ dữ liệu đã lưu.',false,null,true)})()}}
   return}
- const t=e.target.closest('[data-pt],[data-ovc],[data-rp],[data-sort],[data-pg],[data-pr],[data-tog],[data-cs]');
+ const t=e.target.closest('[data-pt],[data-ovc],[data-rp],[data-sort],[data-pg],[data-pr],[data-tog],[data-cs],[data-ks]');
  if(!t){if(!e.target.closest('.pop,.search'))$('#sres').hidden=true;if(!e.target.closest('.pop'))$('#npanel').hidden=true;if(e.target.closest('.sb nav a'))document.body.classList.remove('nav');return}
  const d=t.dataset;
  if(d.pt){S.pt=d.pt;try{localStorage.setItem('apollo-mb-pt',S.pt)}catch(err){}if(S.pt==='Y'&&S.M)S.year=S.M.y;S.custAll=false;S.cl.page=0;S.sk.page=0;render()}
@@ -981,7 +1008,8 @@ document.addEventListener('click',e=>{
  else if(d.pg){if(d.pg==='cl'){S.cl.page+=+d.d;clBody(S.M)}else{S.sk.page+=+d.d;rpBody(S.M)}}
  else if(d.pr){S.planR=d.pr;vPlan()}
  else if(d.tog!==undefined){t.closest('tbody').classList.toggle('open')}
- else if(d.cs){S.cs=d.cs;vKenh(S.M)}
+ else if(d.cs){S.cs=d.cs;S.ks=null;vKenh(S.M)}
+ else if(d.ks!==undefined){S.ks=d.ks||null;vKenh(S.M)}
 });
 document.addEventListener('change',e=>{const s=e.target.closest('.selP');if(!s)return;if(S.pt==='Y')S.year=+s.value;else S.month=+s.value;S.custAll=false;S.cl.page=0;S.sk.page=0;render()});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#gq').focus()}if(e.key==='Escape'){$('#sres').hidden=true;$('#npanel').hidden=true;document.body.classList.remove('nav')}});
