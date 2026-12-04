@@ -10,6 +10,14 @@ File dùng: `apollo-mb-dashboard.html` — 1 file HTML độc lập, mở trực
 - **Chỉ nạp 1 lần**: khi chạy như artifact, dữ liệu đã nạp được lưu trong kho dữ liệu của artifact (ai được chia sẻ artifact đều xem được; chỉ chủ sở hữu và Editor ghi được). Mỗi lần mở, trang đọc dữ liệu đã lưu rồi kiểm tra Drive, chỉ tải file mới hoặc vừa sửa. Mở ngoài Claude thì dữ liệu lưu trong trình duyệt (IndexedDB).
 - **Kỳ xem**: Tháng hoặc Cả năm (lũy kế; % hoàn thành chỉ so trên các tháng có DSMT).
 
+## Các trang
+Giao diện theo mẫu ứng dụng "Ngân Sách": menu trái, nền kem, tiêu đề chữ có chân.
+- **Tổng quan**: lời chào, tóm tắt, thẻ chỉ số có biểu đồ nhỏ, biểu đồ chính, Cần chú ý, Hoạt động gần đây, cơ cấu nhóm hàng.
+- **Kinh doanh**: Theo team · Theo NVKD · Nhóm hàng & cơ cấu · Khách hàng & kênh.
+- **Kế hoạch**: Target & thực tế (lưới 12 tháng theo nhóm hàng / team / NVKD) · Báo cáo I–VI (có Xuất Excel).
+- **Danh mục**: Khách hàng (danh sách đầy đủ, sắp xếp, xuất Excel) · Nguồn dữ liệu (file đang dùng, làm mới Drive, xoá dữ liệu).
+- **Hệ thống**: Hướng dẫn.
+
 ## Quy tắc tính
 - Thực tế = cột `SLQĐ` (thùng), khu vực Miền Bắc; doanh thu = cột `Doanh thu`.
 - 10 nhóm: Apollo, Foam, Foam B1, Bond, Aposil (gồm Aposil Pro), Alusil, Alusil Plus N5, Keo Ép Góc, Sanitary, A68+A79. Fighting = Aposil + Alusil + Alusil Plus N5, không cộng vào tổng.
