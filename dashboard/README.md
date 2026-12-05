@@ -24,7 +24,7 @@ Giao diện theo mẫu ứng dụng "Ngân Sách": menu trái, nền kem, tiêu 
 - 10 nhóm: Apollo, Foam, Foam B1, Bond, Aposil (gồm Aposil Pro), Alusil, Alusil Plus N5, Keo Ép Góc, Sanitary, A68+A79. Fighting = Aposil + Alusil + Alusil Plus N5, không cộng vào tổng.
 - Kênh: Đại Lý / Trực Tiếp (gồm Thương Mại Trực Tiếp, Nhôm Kính - Thi Công) / Dự Án.
 - Hàng DOW (sheet TTG) hiển thị thẻ riêng.
-- So sánh năm: cùng kỳ tính đến cùng ngày/tháng có dữ liệu mới nhất của năm nay; team theo cơ cấu team năm nay (NVKD không còn trong DSMT gom vào Khác); khách hàng giữa hai năm ghép theo `Mã khách QT`.
+- So sánh năm: cùng kỳ tính đến cùng ngày/tháng có dữ liệu mới nhất của năm nay; team theo cơ cấu team năm nay (NVKD không còn trong DSMT gom vào Khác); khách hàng giữa hai năm ghép theo `Mã khách QT`; đại lý nhiều tên được gộp: Tất Thành Công = Ngữ Xuyên, Nguyễn Thị Kim Dung = Phương Anh, Tấn Phát = Tân Triện, Phú Vinh Hưng Yên = Ân Tuyết; Chung Thuyết (chuyển Miền Nam quản lý) mặc định loại khỏi cả hai năm, có nút tính lại (danh sách gộp nằm ở `SSAL` trong mã nguồn).
 - Ngày làm việc Thứ 2–Thứ 7; tuần = ngày 1–7, 8–14, 15–21, 22–hết tháng.
 
 ## Sửa và build lại
