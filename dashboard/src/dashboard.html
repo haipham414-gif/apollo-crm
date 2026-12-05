@@ -1023,19 +1023,22 @@ async function exportXl(x){const o=S.xl[x];if(!o){setMsg('Chưa có dữ liệu 
  if(window.claude){setMsg('Chế độ xem này không cho tải file.',true);return}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:XLSXMT}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 /* So sánh năm */
-Object.assign(S,{ss:{y:null,p:'ytd',g:null,v:'m',k:'up'}});
+Object.assign(S,{ss:{y:null,p:'ytd',g:null,v:'m',k:'up',c:'Đại Lý',so:'v',lim:20}});
+const SSO=[['Apollo',['Apollo']],['Foam',['Foam']],['Fighting',FIGHT],['Bond',['Bond']],['Nhóm khác',['Foam B1','Keo Ép Góc','Sanitary','A68+A79']]];
 const SSG={'Apollo':['Apollo'],'Foam':['Foam'],'Fighting':FIGHT,'Bond':['Bond']};
 const ssYears=()=>[...new Set(months().map(m=>Math.floor(m/100)))].sort((a,b)=>a-b);
 function ssLast(y){let l=0;for(const s of S.src)if(s.kind==='sales')for(const m in s.stat.rows)if(Math.floor(+m/100)===y)l=Math.max(l,s.stat.rows[m].max);return l}
 function ssAgg(y,a,b,cut){const ck='ss|'+[y,a,b,cut].join('|');if(MC.has(ck))return MC.get(ck);
- const A={y,t:0,dt:0,dtG:0,ga:{},gd:{},ch:{},nv:new Map(),cu:new Map(),gk:{},mo:new Array(13).fill(0),mod:new Array(13).fill(0),mg:{},has:new Array(13).fill(false)};for(const g of G10){A.ga[g]=0;A.gd[g]=0;A.mg[g]=new Array(13).fill(0)}
+ const A={y,t:0,dt:0,dtG:0,ga:{},gd:{},ch:{},chg:{},nv:new Map(),cu:new Map(),gk:{},mo:new Array(13).fill(0),mod:new Array(13).fill(0),mg:{},has:new Array(13).fill(false)};for(const g of G10){A.ga[g]=0;A.gd[g]=0;A.mg[g]=new Array(13).fill(0)}
  for(let mo=a;mo<=b;mo++){const m=y*100+mo,s=pick(m,'rows');if(!s)continue;A.has[mo]=true;
   for(const r of s.byM.rows[m]||[]){if(cut&&r.d%10000>cut)continue;
    A.dt+=r.dt;A.mod[mo]+=r.dt;
    const uk=r.qt?'q:'+key(r.qt):'n:'+(key(r.kh)||'_');let u=A.cu.get(uk);if(!u){u={k:uk,name:r.kh||'(Không rõ)',t:0,dt:0,chs:{},nvs:{},ns:{}};A.cu.set(uk,u)}u.dt+=r.dt;if(r.kh)u.ns[r.kh]=(u.ns[r.kh]||0)+Math.abs(r.dt)+1;u.chs[r.ch]=(u.chs[r.ch]||0)+Math.abs(r.dt)+1;if(r.nv)u.nvs[r.nv]=(u.nvs[r.nv]||0)+1;
    const nk=key(r.nv)||'_';let p=A.nv.get(nk);if(!p){p={k:nk,name:r.nv||'',t:0,dt:0};A.nv.set(nk,p)}p.dt+=r.dt;
    const c=A.ch[r.ch]||(A.ch[r.ch]={t:0,dt:0});c.dt+=r.dt;
+   const ucg=(u.c||(u.c={}))[r.ch]||(u.c[r.ch]={t:0,dt:0,g:{}});ucg.dt+=r.dt;
    if(!r.g)continue;
+   ucg.t+=r.t;ucg.g[r.g]=(ucg.g[r.g]||0)+r.t;{const q=A.chg[r.ch]||(A.chg[r.ch]={g:{},gd:{}});q.g[r.g]=(q.g[r.g]||0)+r.t;q.gd[r.g]=(q.gd[r.g]||0)+r.dt}
    A.t+=r.t;A.dtG+=r.dt;A.ga[r.g]+=r.t;A.gd[r.g]+=r.dt;A.mo[mo]+=r.t;A.mg[r.g][mo]+=r.t;u.t+=r.t;p.t+=r.t;c.t+=r.t;const v=r.vt||'Chưa phân loại';A.gk[v]=(A.gk[v]||0)+r.t}}
  for(const u of A.cu.values()){const e=Object.entries(u.ns).sort((p,q)=>q[1]-p[1]);if(e.length)u.name=e[0][0];u.nn=e.length}A.nc=[...A.cu.values()].filter(u=>u.t>0||u.dt>0).length;MC.set(ck,A);return A}
 function ssTeamOf(){const Ts=Object.keys(S.tg).map(Number).sort((a,b)=>b-a).map(k=>S.tg[k]);return k=>{for(const T of Ts){if(T.teamOf&&T.teamOf[k])return T.teamOf[k];if(T.nv&&T.nv[k]&&T.nv[k].duAn)return'Team Dự án'}return'Khác'}}
@@ -1115,6 +1118,25 @@ function vSS(){const sec=$('#v-so-sanh');
  if(!KS[S.ss.k])S.ss.k='up';const kl=KS[S.ss.k][1].slice(0,15);
  const kT2=`<thead><tr><th>#</th><th>Khách hàng</th><th>Kênh</th><th>NVKD</th><th class="n">${X}</th><th class="n">${Y}</th><th class="n">Chênh<br>lệch</th><th class="n">Tăng<br>trưởng</th></tr></thead><tbody>${kl.map((o,i)=>`<tr><td>${i+1}</td><td>${esc(tcase(o.name))}${o.nn>1?` <small class="note">+${o.nn-1} pháp nhân</small>`:''}</td><td>${chPill(o.ch)}</td><td>${esc(S.names[key(o.nv)]||o.nv||'–')}</td><td class="n">${fN(o.b)}</td><td class="n">${fN(o.a)}</td><td class="n">${ssS(o.a-o.b)}</td><td class="n">${ssPc(o.a,o.b)}</td></tr>`).join('')||`<tr><td colspan="8" class="note">Không có khách hàng nào.</td></tr>`}</tbody>`;
  const sumL=(arr,f)=>arr.reduce((s,o)=>s+f(o),0);
+
+ /* kênh × nhóm hàng */
+ const sumK=(o,gs)=>gs.reduce((x,g)=>x+((o&&o[g])||0),0);
+ function chData(C){const ca=A.chg[C]||{g:{},gd:{}},cb=B.chg[C]||{g:{},gd:{}},dl=new Map();
+  for(const [W,sd] of [[B,'b'],[A,'a']])for(const u of W.cu.values()){const x=u.c&&u.c[C];if(!x||u.k==='n:_')continue;let o=dl.get(u.k);if(!o){o={k:u.k,name:u.name,nn:u.nn,nv:top(u.nvs),a:{},b:{},ta:0,tb:0,da:0,db:0};dl.set(u.k,o)}
+   if(sd==='a'){o.name=u.name;o.nn=u.nn;o.nv=top(u.nvs)||o.nv;o.a=x.g;o.ta=x.t;o.da=x.dt}else{o.b=x.g;o.tb=x.t;o.db=x.dt}}
+  const L=[...dl.values()].filter(o=>Math.abs(o.ta)>=.5||Math.abs(o.tb)>=.5),cnt=(sd,gs)=>L.filter(o=>sumK(sd==='a'?o.a:o.b,gs)>0).length;return{C,ca,cb,L,cnt}}
+ const CHX=chs.filter(c=>c!=='Khác');if(!CHX.includes(S.ss.c))S.ss.c=CHX.includes('Đại Lý')?'Đại Lý':CHX[0];const CD=chData(S.ss.c),isDL=CD.C==='Đại Lý',kw=isDL?'đại lý':'khách';
+ const xRows=[];for(const [l,gs] of KG){xRows.push([l,gs,'']);if(l==='Fighting')for(const g of FIGHT)xRows.push([g,[g],'subr'])}
+ const xRow=(l,gs,cls,D)=>{const a=sumK(D.ca.g,gs),b=sumK(D.cb.g,gs),da=sumK(D.ca.gd,gs),db=sumK(D.cb.gd,gs),ta=sumK(D.ca.g,G10),tb=sumK(D.cb.g,G10);if(!a&&!b&&cls!=='tot')return'';const dot=cls?'':(l==='Fighting'?'var(--c3)':GCOL[l]);
+  return`<tr${cls?` class="${cls}"`:''}><td>${cls==='subr'?'&nbsp;&nbsp;&nbsp;'+esc(l):dot?`<span class="nm"><i class="sw" style="background:${dot};margin-right:9px"></i><span>${esc(l)}</span></span>`:esc(l)}</td><td class="n">${fN(b)}</td><td class="n">${fN(a)}</td><td class="n">${ssS(a-b)}</td><td class="n">${ssPc(a,b)}</td><td class="n">${fP(tb?b/tb:0)}</td><td class="n">${fP(ta?a/ta:0)}</td><td class="n">${fN(D.cnt('b',gs))}</td><td class="n">${fN(D.cnt('a',gs))}</td><td class="n">${ssPc(da,db)}</td></tr>`};
+ const xT=`<thead><tr><th>Nhóm hàng</th><th class="n">${X}</th><th class="n">${Y}</th><th class="n">Chênh<br>lệch</th><th class="n">Tăng<br>trưởng</th><th class="n">Tỷ trọng<br>${X}</th><th class="n">Tỷ trọng<br>${Y}</th><th class="n">Số ${kw}<br>mua ${X}</th><th class="n">Số ${kw}<br>mua ${Y}</th><th class="n">Tăng trưởng<br>DT</th></tr></thead><tbody>${xRows.map(([l,gs,c])=>xRow(l,gs,c,CD)).join('')}${xRow(`Tổng ${CD.C}`,G10,'tot',CD)}</tbody>`;
+ const SO=[['v',`Sản lượng ${Y} lớn nhất`],['up:T','Tổng tăng mạnh nhất'],['dn:T','Tổng giảm mạnh nhất'],...SSO.slice(0,4).flatMap(([l])=>[[`up:${l}`,`${l} tăng mạnh nhất`],[`dn:${l}`,`${l} giảm mạnh nhất`]])];if(!SO.some(o=>o[0]===S.ss.so))S.ss.so='v';
+ const dv=(o,sd,l)=>l==='T'?(sd==='a'?o.ta:o.tb):sumK(sd==='a'?o.a:o.b,SSO.find(x=>x[0]===l)[1]),[sk,sg]=S.ss.so.split(':');
+ const DL=CD.L.slice().sort(sk==='v'?(p,q)=>q.ta-p.ta||q.tb-p.tb:sk==='up'?(p,q)=>(dv(q,'a',sg)-dv(q,'b',sg))-(dv(p,'a',sg)-dv(p,'b',sg))||q.ta-p.ta:(p,q)=>(dv(p,'a',sg)-dv(p,'b',sg))-(dv(q,'a',sg)-dv(q,'b',sg))||q.tb-p.tb);
+ const bothD=CD.L.filter(o=>o.ta>0&&o.tb>0),upD=bothD.filter(o=>o.ta>o.tb).length,dnD=bothD.filter(o=>o.ta<o.tb).length,nwD=CD.L.filter(o=>o.ta>0&&!(o.tb>0)).length,lsD=CD.L.filter(o=>!(o.ta>0)&&o.tb>0).length;
+ const xc=(a,b)=>!a&&!b?'<td class="n"><small class="note">–</small></td>':`<td class="n">${ssPc(a,b)}<br><small class="note">${fN(b)} → ${fN(a)}</small></td>`;
+ const lim=Math.max(20,S.ss.lim||20),DLs=DL.slice(0,lim);
+ const dT=`<thead><tr><th>#</th><th>${isDL?'Đại lý':'Khách hàng'}</th><th>NVKD</th><th class="n">Tổng<br>${X} → ${Y}</th>${SSO.map(([l])=>`<th class="n"><i class="sw" style="background:${l==='Nhóm khác'?'var(--c0)':ogCol(l)};width:9px;height:9px"></i> ${l}</th>`).join('')}</tr></thead><tbody>${DLs.map((o,i)=>`<tr><td>${i+1}</td><td title="${esc(tcase(o.name))}"><b>${esc(compactN(o.name))}</b>${o.nn>1?` <small class="note">+${o.nn-1} pháp nhân</small>`:''}</td><td style="white-space:nowrap">${esc(S.names[key(o.nv)]||o.nv||'–')}</td>${xc(o.ta,o.tb)}${SSO.map(([,gs])=>xc(sumK(o.a,gs),sumK(o.b,gs))).join('')}</tr>`).join('')||`<tr><td colspan="${4+SSO.length}" class="note">Không có ${kw} nào.</td></tr>`}</tbody>`;
  /* giao diện */
  $('#ssB').innerHTML=`<p class="note" style="margin:-6px 0 14px">${esc(P.lb)}.${P.note?' '+esc(P.note):''} Đơn vị: thùng; DT = doanh thu chưa VAT, chưa trừ chiết khấu.</p>
 <div class="kc4">${K1}</div><div class="kc4">${K2}</div>
@@ -1123,7 +1145,9 @@ function vSS(){const sec=$('#v-so-sanh');
 <div class="legend" style="margin-bottom:6px"><span><i class="sw" style="background:var(--stick)"></i>${X}</span><span><i class="sw" style="background:var(--acc)"></i>${Y}</span></div>
 <div class="fig" id="figSS"><svg role="img" aria-label="Sản lượng từng tháng hai năm"></svg></div></div>
 <div class="pn"><h3>${icon('pie')}Nhóm hàng</h3><p class="note">Fighting = Aposil + Alusil + Alusil Plus N5, hiện riêng, không cộng vào tổng.</p><div class="scroll"><table class="tbl sticky">${gT}</table></div></div>
-<div class="pn"><h3>${icon('store')}Kênh</h3><div class="scroll"><table class="tbl sticky">${cT}</table></div></div><div class="pn"><h3>${icon('box')}Gốc keo</h3><div class="scroll"><table class="tbl sticky">${kT}</table></div></div>
+<div class="pn"><h3>${icon('store')}Kênh</h3><div class="scroll"><table class="tbl sticky">${cT}</table></div></div><div class="pn"><div class="pnh"><div><h3>${icon('store')}Nhóm hàng theo kênh: ${esc(CD.C)}</h3><p class="note" style="margin:2px 0 0">Từng nhóm hàng của kênh ${esc(CD.C)} năm ${Y} so với ${X}. Số ${kw} mua = số ${kw} có lấy nhóm hàng đó trong kỳ.</p></div><div class="seg" role="group" aria-label="Chọn kênh">${CHX.map(c=>`<button type="button" data-ssc="${esc(c)}" aria-pressed="${CD.C===c}">${esc(c)}</button>`).join('')}</div></div><div class="scroll"><table class="tbl sticky">${xT}</table></div>
+<div class="pnh" style="margin-top:22px"><div><h3>${icon('book')}${isDL?'Từng đại lý':'Từng khách hàng'} theo nhóm hàng</h3><p class="note" style="margin:2px 0 0">${fN(CD.L.filter(o=>o.ta>0).length)} ${kw} có mua năm ${Y} (${X}: ${fN(CD.L.filter(o=>o.tb>0).length)}) · Mua cả hai kỳ: ${fN(bothD.length)}, trong đó <span class="pos">${fN(upD)} tăng</span>, <span class="neg">${fN(dnD)} giảm</span> · Mới: ${fN(nwD)} · Chưa quay lại: ${fN(lsD)}. Mỗi ô: tăng trưởng, dưới là thùng ${X} → ${Y}.</p></div><select id="ssSort" aria-label="Sắp xếp">${SO.map(([v,l])=>`<option value="${v}"${S.ss.so===v?' selected':''}>${l}</option>`).join('')}</select></div>
+<div class="scroll"><table class="tbl sticky" style="min-width:860px">${dT}</table></div>${DL.length>lim?`<button type="button" class="btn sm" data-ssmore style="margin-top:12px">Xem thêm ${Math.min(20,DL.length-lim)} ${kw} (còn ${fN(DL.length-lim)})</button>`:''}</div><div class="pn"><h3>${icon('box')}Gốc keo</h3><div class="scroll"><table class="tbl sticky">${kT}</table></div></div>
 <div class="pn"><div class="pnh"><div><h3>${icon('team')}Team và NVKD (theo cơ cấu team ${Y})</h3><p class="note" style="margin:2px 0 0">Doanh số ${X} của từng NVKD được gán vào team họ đang thuộc năm ${Y} (theo file DSMT mới nhất). Bấm vào team để xem từng NVKD.</p></div></div><div class="scroll"><table class="tbl sticky" style="min-width:640px">${tT}</table></div></div>
 <div class="pn"><div class="pnh"><div><h3>${icon('book')}Khách hàng</h3><p class="note" style="margin:2px 0 0">Ghép khách giữa hai năm theo Mã khách QT. Mua cả hai kỳ: <b>${fN(both.length)}</b> khách · Khách mới ${Y}: <b>${fN(nw.length)}</b> khách (${fN(sumL(nw,o=>o.a))} thùng) · Chưa quay lại: <b>${fN(lost.length)}</b> khách (${X} mua ${fN(sumL(lost,o=>o.b))} thùng)</p></div><div class="seg" role="group" aria-label="Danh sách khách hàng">${Object.entries(KS).map(([k,[l]])=>`<button type="button" data-ssk="${k}" aria-pressed="${S.ss.k===k}">${l}</button>`).join('')}</div></div><div class="scroll"><table class="tbl sticky" style="min-width:680px">${kT2}</table></div><p class="note">Hiện 15 khách đầu danh sách. Xuất Excel để xem toàn bộ.</p></div>`;
  setFig('figSS',ssFig(Y,gs,S.ss.v,P.lm));
@@ -1134,8 +1158,12 @@ function vSS(){const sec=$('#v-so-sanh');
  const kenh=[['Kênh',`Thùng ${X}`,`Thùng ${Y}`,'Tăng trưởng',`DT ${X}`,`DT ${Y}`,'Tăng trưởng DT'],...chs.map(c=>{const a=A.ch[c]||z,b=B.ch[c]||z;return[c,r0(b.t),r0(a.t),pc(a.t,b.t),r0(b.dt),r0(a.dt),pc(a.dt,b.dt)]})];
  const nvS=[['Team',`NVKD`,`Thùng ${X}`,`Thùng ${Y}`,'Chênh lệch','Tăng trưởng',`DT ${X}`,`DT ${Y}`],...teams.flatMap(t=>t.mem.map(o=>[t.name,o.name,r0(o.b),r0(o.a),r0(o.a-o.b),pc(o.a,o.b),r0(o.db),r0(o.da)]))];
  const khS=[['Khách hàng','Kênh','NVKD',`Thùng ${X}`,`Thùng ${Y}`,'Chênh lệch','Tăng trưởng',`DT ${X}`,`DT ${Y}`,'Nhóm'],...CL.filter(o=>act(o)||actB(o)).sort((p,q)=>q.a-p.a||q.b-p.b).map(o=>[tcase(o.name),o.ch,S.names[key(o.nv)]||o.nv,r0(o.b),r0(o.a),r0(o.a-o.b),pc(o.a,o.b),r0(o.db),r0(o.da),act(o)&&actB(o)?'Mua cả hai kỳ':act(o)?`Khách mới ${Y}`:'Chưa quay lại'])];
+
+ const kxS=[['Kênh','Nhóm hàng',`Thùng ${X}`,`Thùng ${Y}`,'Chênh lệch','Tăng trưởng',`Số KH mua ${X}`,`Số KH mua ${Y}`,`DT ${X}`,`DT ${Y}`,'Tăng trưởng DT']],dxS=[['Kênh','Khách hàng','NVKD',`Tổng ${X}`,`Tổng ${Y}`,'Tăng trưởng',...SSO.flatMap(([l])=>[`${l} ${X}`,`${l} ${Y}`,`${l} tăng trưởng`])]];
+ for(const C of CHX){const D=chData(C);for(const [l,gs] of [...xRows.map(x=>[x[0],x[1]]),['Tổng',G10]]){const a=sumK(D.ca.g,gs),b=sumK(D.cb.g,gs),da=sumK(D.ca.gd,gs),db=sumK(D.cb.gd,gs);if(a||b)kxS.push([C,l,r0(b),r0(a),r0(a-b),pc(a,b),D.cnt('b',gs),D.cnt('a',gs),r0(db),r0(da),pc(da,db)])}
+  for(const o of D.L.slice().sort((p,q)=>q.ta-p.ta||q.tb-p.tb))dxS.push([C,tcase(o.name),S.names[key(o.nv)]||o.nv,r0(o.tb),r0(o.ta),pc(o.ta,o.tb),...SSO.flatMap(([,gs])=>{const a=sumK(o.a,gs),b=sumK(o.b,gs);return[r0(b),r0(a),pc(a,b)]})])}
  const pn=S.ss.p==='ytd'?'cung-ky':S.ss.p==='year'?'ca-nam':'thang-'+S.ss.p;
- S.xl.ss={name:`So-sanh-${Y}-${X}-${pn}`,sheets:[{n:'Tong hop',aoa:tong},{n:'Theo thang',aoa:thang},{n:'Kenh',aoa:kenh},{n:'Team - NVKD',aoa:nvS},{n:'Khach hang',aoa:khS}]};
+ S.xl.ss={name:`So-sanh-${Y}-${X}-${pn}`,sheets:[{n:'Tong hop',aoa:tong},{n:'Theo thang',aoa:thang},{n:'Kenh',aoa:kenh},{n:'Kenh x nhom hang',aoa:kxS},{n:'Khach theo nhom hang',aoa:dxS},{n:'Team - NVKD',aoa:nvS},{n:'Khach hang',aoa:khS}]};
 }
 /* ---------- lưu dữ liệu: artifact (db) + trình duyệt (IndexedDB) ---------- */
 const CHS=['Đại Lý','Trực Tiếp','Dự Án','Khác'];
@@ -1250,12 +1278,14 @@ document.addEventListener('click',e=>{
   else if(act==='theme'){const lt=document.documentElement.classList.toggle('lt');try{localStorage.setItem('apollo-ui',lt?'light':'dark')}catch(err){}renderChrome()}
   else if(act==='clear'){if(Date.now()-clearArm>5000){clearArm=Date.now();a.textContent='Bấm lần nữa để xoá';setTimeout(()=>{a.textContent='Xoá toàn bộ dữ liệu đã lưu'},5000)}else{clearArm=0;(async()=>{a.disabled=true;S.src=[];S.tg={};S.month=null;S.mode=null;S.loadedAt=null;S.seen={};S.M=null;rebuild();try{await dbClear()}catch(err){}await idbSet('state',null).catch(()=>{});a.disabled=false;a.textContent='Xoá toàn bộ dữ liệu đã lưu';render();setMsg('Đã xoá toàn bộ dữ liệu đã lưu.',false,null,true)})()}}
   return}
- const t=e.target.closest('[data-ssg],[data-ssv],[data-ssk],[data-pt],[data-ovg],[data-ovv],[data-rp],[data-sort],[data-pg],[data-pr],[data-tog],[data-cs],[data-ks]');
+ const t=e.target.closest('[data-ssg],[data-ssv],[data-ssk],[data-ssc],[data-ssmore],[data-pt],[data-ovg],[data-ovv],[data-rp],[data-sort],[data-pg],[data-pr],[data-tog],[data-cs],[data-ks]');
  if(!t){if(!e.target.closest('.pop,.search'))$('#sres').hidden=true;if(!e.target.closest('.pop'))$('#npanel').hidden=true;if(e.target.closest('.sb nav a'))document.body.classList.remove('nav');return}
  const d=t.dataset;
  if(d.ssg!==undefined){S.ss.g=d.ssg||null;vSS()}
  else if(d.ssv){S.ss.v=d.ssv;vSS()}
  else if(d.ssk){S.ss.k=d.ssk;vSS()}
+ else if(d.ssc){S.ss.c=d.ssc;S.ss.lim=20;vSS()}
+ else if(d.ssmore!==undefined){S.ss.lim=(S.ss.lim||20)+20;vSS()}
  else if(d.pt){S.pt=d.pt;try{localStorage.setItem('apollo-mb-pt',S.pt)}catch(err){}if(S.pt==='Y'&&S.M)S.year=S.M.y;S.custAll=false;S.cl.page=0;S.sk.page=0;render()}
  else if(d.ovg!==undefined){S.ovG=d.ovg||null;if(S.ovV==='rev')S.ovV='day';vOverview(S.M)}
  else if(d.ovv){S.ovV=d.ovv;vOverview(S.M)}
@@ -1267,7 +1297,7 @@ document.addEventListener('click',e=>{
  else if(d.cs){S.cs=d.cs;S.ks=null;vKenh(S.M)}
  else if(d.ks!==undefined){S.ks=d.ks||null;vKenh(S.M)}
 });
-document.addEventListener('change',e=>{if(e.target.id==='ssY'||e.target.id==='ssP'){if(e.target.id==='ssY'){S.ss.y=+e.target.value;S.ss.p='ytd'}else S.ss.p=e.target.value;vSS();return}const s=e.target.closest('.selP');if(!s)return;if(S.pt==='Y')S.year=+s.value;else S.month=+s.value;S.custAll=false;S.cl.page=0;S.sk.page=0;render()});
+document.addEventListener('change',e=>{if(e.target.id==='ssSort'){S.ss.so=e.target.value;S.ss.lim=20;vSS();return}if(e.target.id==='ssY'||e.target.id==='ssP'){if(e.target.id==='ssY'){S.ss.y=+e.target.value;S.ss.p='ytd'}else S.ss.p=e.target.value;vSS();return}const s=e.target.closest('.selP');if(!s)return;if(S.pt==='Y')S.year=+s.value;else S.month=+s.value;S.custAll=false;S.cl.page=0;S.sk.page=0;render()});
 document.addEventListener('keydown',e=>{if(e.key==='n'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){e.preventDefault();$('#fileIn').click()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#gq').focus()}if(e.key==='Escape'){$('#sres').hidden=true;$('#npanel').hidden=true;document.body.classList.remove('nav')}});
 $('#gq').addEventListener('input',e=>{const q=key(e.target.value),p=$('#sres');if(!q||!S.M){p.hidden=true;return}
  const nv=S.M.nvl.filter(x=>key(x.name).includes(q)).slice(0,5),cu=S.M.cust.filter(x=>key(x.name).includes(q)).sort((a,b)=>b.t-a.t).slice(0,6),gr=G10.filter(g=>key(g).includes(q));

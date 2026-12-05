@@ -14,7 +14,7 @@ File dùng: `apollo-mb-dashboard.html` — 1 file HTML độc lập, mở trực
 ## Các trang
 Giao diện theo mẫu ứng dụng "Ngân Sách": menu trái, nền kem, tiêu đề chữ có chân.
 - **Tổng quan**: lời chào, tóm tắt, thẻ chỉ số có biểu đồ nhỏ, biểu đồ chính, Cần chú ý, Hoạt động gần đây, cơ cấu nhóm hàng.
-- **Kinh doanh**: Theo team · Theo NVKD · Nhóm hàng & cơ cấu · Khách hàng & kênh · So sánh năm (năm nay với năm trước: lũy kế cùng kỳ, cả năm hoặc từng tháng; nhóm hàng, kênh, gốc keo, team/NVKD, khách hàng tăng/giảm/mới/chưa quay lại; xuất Excel).
+- **Kinh doanh**: Theo team · Theo NVKD · Nhóm hàng & cơ cấu · Khách hàng & kênh · So sánh năm (năm nay với năm trước: lũy kế cùng kỳ, cả năm hoặc từng tháng; nhóm hàng, kênh, gốc keo, team/NVKD, khách hàng tăng/giảm/mới/chưa quay lại; nhóm hàng theo kênh (mặc định Đại Lý) kèm số đại lý mua từng nhóm và bảng từng đại lý × nhóm hàng; xuất Excel).
 - **Kế hoạch**: Target & thực tế (lưới 12 tháng theo nhóm hàng / team / NVKD) · Báo cáo I–VI (có Xuất Excel).
 - **Danh mục**: Khách hàng (danh sách đầy đủ, sắp xếp, xuất Excel) · Nguồn dữ liệu (file đang dùng, làm mới Drive, xoá dữ liệu).
 - **Hệ thống**: Hướng dẫn.
