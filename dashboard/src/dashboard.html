@@ -1028,12 +1028,14 @@ const SSO=[['Apollo',['Apollo']],['Foam',['Foam']],['Fighting',FIGHT],['Bond',['
 const SSG={'Apollo':['Apollo'],'Foam':['Foam'],'Fighting':FIGHT,'Bond':['Bond']};
 const ssYears=()=>[...new Set(months().map(m=>Math.floor(m/100)))].sort((a,b)=>a-b);
 function ssLast(y){let l=0;for(const s of S.src)if(s.kind==='sales')for(const m in s.stat.rows)if(Math.floor(+m/100)===y)l=Math.max(l,s.stat.rows[m].max);return l}
-function ssAgg(y,a,b,cut){const ck='ss|'+[y,a,b,cut].join('|');if(MC.has(ck))return MC.get(ck);
+function ssNQ(){if(MC.has('ss|nq'))return MC.get('ss|nq');const c=new Map();for(const m of months()){const s=pick(m,'rows');if(!s)continue;for(const r of s.byM.rows[m]||[]){if(!r.qt||!r.kh)continue;const k=key(r.kh);if(!k)continue;let o=c.get(k);if(!o){o={};c.set(k,o)}o[r.qt]=(o[r.qt]||0)+1}}
+ const out=new Map();for(const [k,o] of c)out.set(k,Object.entries(o).sort((p,q)=>q[1]-p[1])[0][0]);MC.set('ss|nq',out);return out}
+function ssAgg(y,a,b,cut){const ck='ss|'+[y,a,b,cut].join('|');if(MC.has(ck))return MC.get(ck);const NQ=ssNQ();
  const A={y,t:0,dt:0,dtG:0,ga:{},gd:{},ch:{},chg:{},nv:new Map(),cu:new Map(),gk:{},mo:new Array(13).fill(0),mod:new Array(13).fill(0),mg:{},has:new Array(13).fill(false)};for(const g of G10){A.ga[g]=0;A.gd[g]=0;A.mg[g]=new Array(13).fill(0)}
  for(let mo=a;mo<=b;mo++){const m=y*100+mo,s=pick(m,'rows');if(!s)continue;A.has[mo]=true;
   for(const r of s.byM.rows[m]||[]){if(cut&&r.d%10000>cut)continue;
    A.dt+=r.dt;A.mod[mo]+=r.dt;
-   const uk=r.qt?'q:'+key(r.qt):'n:'+(key(r.kh)||'_');let u=A.cu.get(uk);if(!u){u={k:uk,name:r.kh||'(Không rõ)',t:0,dt:0,chs:{},nvs:{},ns:{}};A.cu.set(uk,u)}u.dt+=r.dt;if(r.kh)u.ns[r.kh]=(u.ns[r.kh]||0)+Math.abs(r.dt)+1;u.chs[r.ch]=(u.chs[r.ch]||0)+Math.abs(r.dt)+1;if(r.nv)u.nvs[r.nv]=(u.nvs[r.nv]||0)+1;
+   const qq=r.qt||NQ.get(key(r.kh)),uk=qq?'q:'+key(qq):'n:'+(key(r.kh)||'_');let u=A.cu.get(uk);if(!u){u={k:uk,name:r.kh||'(Không rõ)',t:0,dt:0,chs:{},nvs:{},ns:{}};A.cu.set(uk,u)}u.dt+=r.dt;if(r.kh)u.ns[r.kh]=(u.ns[r.kh]||0)+Math.abs(r.dt)+1;u.chs[r.ch]=(u.chs[r.ch]||0)+Math.abs(r.dt)+1;if(r.nv)u.nvs[r.nv]=(u.nvs[r.nv]||0)+1;
    const nk=key(r.nv)||'_';let p=A.nv.get(nk);if(!p){p={k:nk,name:r.nv||'',t:0,dt:0};A.nv.set(nk,p)}p.dt+=r.dt;
    const c=A.ch[r.ch]||(A.ch[r.ch]={t:0,dt:0});c.dt+=r.dt;
    const ucg=(u.c||(u.c={}))[r.ch]||(u.c[r.ch]={t:0,dt:0,g:{}});ucg.dt+=r.dt;
