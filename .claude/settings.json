@@ -6,12 +6,14 @@
     "ffmpeg-skill": { "source": { "source": "github", "repo": "kajisho5/ffmpeg-skill" } },
     "hyperframes": { "source": { "source": "github", "repo": "heygen-com/hyperframes" } },
     "rea-video": { "source": { "source": "github", "repo": "JuneYaooo/rea-video" } },
-    "autoclip": { "source": { "source": "github", "repo": "zhouxiaoka/autoclip" } }
+    "autoclip": { "source": { "source": "github", "repo": "zhouxiaoka/autoclip" } },
+    "founder-skill": { "source": { "source": "github", "repo": "Jakeschincariol/founder-skill" } }
   },
   "enabledPlugins": {
     "ffmpeg-skill@ffmpeg-skill": true,
     "hyperframes@hyperframes": true,
     "rea-video@rea-video": true,
-    "autoclip@autoclip": true
+    "autoclip@autoclip": true,
+    "founder-skill@founder-skill": true
   }
 }
