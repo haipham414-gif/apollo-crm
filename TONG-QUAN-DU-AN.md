@@ -148,13 +148,9 @@ App dạng di động: thanh menu dưới có 5 màn hình, chủ đạo màu t�
 
 ## ⚠️ Cần xử lý: bảo mật
 
-1. **Repo trên GitHub đang để công khai (public).** Bất kỳ ai cũng xem được toàn bộ mã và lịch sử thay đổi.
-2. **File CRM chứa sẵn 10 email công ty kèm mật khẩu dạng chữ thường**, cả 10 dùng chung một mật khẩu. Mật khẩu đã công khai từ 16/03/2026.
-
-Việc nên làm, theo thứ tự:
-- **Đổi mật khẩu đó ở bất kỳ đâu đang dùng** (email công ty, Google…). Xoá khỏi file là chưa đủ, vì lịch sử Git vẫn giữ bản cũ.
-- **Chuyển repo sang riêng tư**: GitHub → repo `apollo-crm` → Settings → General → Danger Zone → Change visibility → Private.
-- Về lâu dài, bỏ danh sách mật khẩu khỏi file CRM và chuyển việc kiểm tra đăng nhập sang phía máy chủ, ví dụ dùng tài khoản Google của công ty.
+- Repo nên để **riêng tư (Private)**: GitHub → repo `apollo-crm` → Settings → General → Danger Zone → Change visibility → Private.
+- File CRM đang kiểm tra đăng nhập ngay trên trình duyệt bằng danh sách tài khoản viết trong code. Nên bỏ danh sách này khỏi file và chuyển việc kiểm tra đăng nhập sang phía máy chủ, ví dụ dùng tài khoản Google của công ty.
+- Mật khẩu nào từng nằm trong file thì nên đổi, vì lịch sử Git vẫn giữ bản cũ.
 
 Dashboard không chứa số liệu bán hàng trong file. Số liệu nằm ở Drive và kho dữ liệu riêng của artifact. Tuy vậy, mã nguồn dashboard có tên một số đại lý (danh sách gộp tên).
 
