@@ -22,6 +22,7 @@ Hai ứng dụng **chưa nối dữ liệu với nhau**.
 apollo-crm/
 ├── TONG-QUAN-DU-AN.md            ← tài liệu này
 ├── HUONG-DAN-DUNG-DASHBOARD-MIEN-NAM.md ← cách dựng bản Miền Nam từ bản Miền Bắc
+├── plugins/apollo-dashboard-vung/ ← skill dựng dashboard cho vùng mới (mẫu + script)
 ├── Apollo_CRM_Pro_v4 (1).html    ← app CRM cho đội bán hàng (≈100 KB)
 └── dashboard/
     ├── README.md                 ← hướng dẫn ngắn cho dashboard

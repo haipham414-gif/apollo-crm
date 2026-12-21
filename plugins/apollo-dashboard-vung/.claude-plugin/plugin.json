@@ -1,0 +1,5 @@
+{
+  "name": "apollo-dashboard-vung",
+  "version": "0.1.0",
+  "description": "Dựng dashboard kinh doanh Apollo Silicone cho một vùng mới (Miền Nam, Miền Trung…) từ mẫu dashboard Miền Bắc: đọc dữ liệu Google Drive, xác nhận cột, tạo file HTML và đăng artifact mới."
+}
