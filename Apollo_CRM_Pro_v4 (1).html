@@ -304,16 +304,16 @@ const DB = {
 //  USER LIST (from Danh_Ba sheet)
 // ════════════════════════════════════════
 const USER_LIST = [
-  { email:'hai_hn@quochuyanhcorp.vn',    pw:'12345@hn', name:'Phạm Đức Hải',     team:'Team Hải',    role:'Admin',       provinces:['Hà Nam','Yên Bái','Lai Châu','Sơn La'],                     color:'#ffb703' },
-  { email:'vandat@quochuyanhcorp.vn',    pw:'12345@hn', name:'Nguyễn Văn Đạt',   team:'Team Hải',    role:'KD',          provinces:['Hoà Bình','Điện Biên','Ninh Bình','Lào Cai'],              color:'#22d3a4' },
-  { email:'vuvien@quochuyanhcorp.vn',    pw:'12345@hn', name:'Nguyễn Vụ Viễn',   team:'Team Hải',    role:'KD',          provinces:['Thái Nguyên','Hưng Yên','Bắc Cạn','Cao Bằng'],            color:'#00d4ff' },
-  { email:'vietduy_sr@quochuyanhcorp.vn',pw:'12345@hn', name:'Nguyễn Viết Duy',  team:'Team Hải',    role:'KD',          provinces:['Thái Bình'],                                                color:'#ff8c42' },
-  { email:'ducdiep_sr@quochuyanhcorp.vn',pw:'12345@hn', name:'Phạm Đức Điệp',    team:'Team Hải',    role:'KD',          provinces:['Nam Định'],                                                 color:'#a855f7' },
-  { email:'thang_hn@quochuyanhcorp.vn',  pw:'12345@hn', name:'Ngô Văn Thắng',    team:'Team Thắng',  role:'Team Leader', provinces:['Thanh Hoá','Hà Giang','Bắc Ninh'],                         color:'#ff4d6d' },
-  { email:'hoa_hn@quochuyanhcorp.vn',    pw:'12345@hn', name:'Nguyễn Hữu Hoà',   team:'Team Thắng',  role:'KD',          provinces:['Tuyên Quang','Phú Thọ','Vĩnh Phúc'],                       color:'#22d3a4' },
-  { email:'phihoan_hn@quochuyanhcorp.vn',pw:'12345@hn', name:'Phan Phi Hoàn',    team:'Team Thắng',  role:'KD',          provinces:['Quảng Ninh','Hải Dương','Bắc Giang'],                      color:'#ffb703' },
-  { email:'vanthanh@quochuyanhcorp.vn',  pw:'12345@hn', name:'Nguyễn Văn Thành', team:'Team Thắng',  role:'KD',          provinces:['Nghệ An'],                                                  color:'#00d4ff' },
-  { email:'minhthanh_sr@quochuyanhcorp.vn',pw:'12345@hn',name:'Phạm Minh Thành', team:'Team Thắng',  role:'KD',          provinces:['Hà Tĩnh'],                                                  color:'#ff8c42' },
+  { email:'hai_hn@quochuyanhcorp.vn',    name:'Phạm Đức Hải',     team:'Team Hải',    role:'Admin',       provinces:['Hà Nam','Yên Bái','Lai Châu','Sơn La'],                     color:'#ffb703' },
+  { email:'vandat@quochuyanhcorp.vn',    name:'Nguyễn Văn Đạt',   team:'Team Hải',    role:'KD',          provinces:['Hoà Bình','Điện Biên','Ninh Bình','Lào Cai'],              color:'#22d3a4' },
+  { email:'vuvien@quochuyanhcorp.vn',    name:'Nguyễn Vụ Viễn',   team:'Team Hải',    role:'KD',          provinces:['Thái Nguyên','Hưng Yên','Bắc Cạn','Cao Bằng'],            color:'#00d4ff' },
+  { email:'vietduy_sr@quochuyanhcorp.vn',name:'Nguyễn Viết Duy',  team:'Team Hải',    role:'KD',          provinces:['Thái Bình'],                                                color:'#ff8c42' },
+  { email:'ducdiep_sr@quochuyanhcorp.vn',name:'Phạm Đức Điệp',    team:'Team Hải',    role:'KD',          provinces:['Nam Định'],                                                 color:'#a855f7' },
+  { email:'thang_hn@quochuyanhcorp.vn',  name:'Ngô Văn Thắng',    team:'Team Thắng',  role:'Team Leader', provinces:['Thanh Hoá','Hà Giang','Bắc Ninh'],                         color:'#ff4d6d' },
+  { email:'hoa_hn@quochuyanhcorp.vn',    name:'Nguyễn Hữu Hoà',   team:'Team Thắng',  role:'KD',          provinces:['Tuyên Quang','Phú Thọ','Vĩnh Phúc'],                       color:'#22d3a4' },
+  { email:'phihoan_hn@quochuyanhcorp.vn',name:'Phan Phi Hoàn',    team:'Team Thắng',  role:'KD',          provinces:['Quảng Ninh','Hải Dương','Bắc Giang'],                      color:'#ffb703' },
+  { email:'vanthanh@quochuyanhcorp.vn',  name:'Nguyễn Văn Thành', team:'Team Thắng',  role:'KD',          provinces:['Nghệ An'],                                                  color:'#00d4ff' },
+  { email:'minhthanh_sr@quochuyanhcorp.vn',name:'Phạm Minh Thành', team:'Team Thắng',  role:'KD',          provinces:['Hà Tĩnh'],                                                  color:'#ff8c42' },
 ];
 
 // ════════════════════════════════════════
@@ -434,18 +434,11 @@ function buildLogin() {
     <div class="l-sub">Hệ thống quản lý bán hàng · Miền Bắc</div>
 
     <div class="l-card">
-      <div class="l-err" id="lErr">${ico(P.lock, 14)} <span id="lErrMsg">Sai email hoặc mật khẩu</span></div>
+      <div class="l-err" id="lErr">${ico(P.lock, 14)} <span id="lErrMsg">Email không có trong danh sách</span></div>
 
       <div class="fg">
         <label class="fl">Email</label>
         <input class="fi" id="lEmail" type="email" placeholder="ten@quochuyanhcorp.vn" autocomplete="email">
-      </div>
-      <div class="fg">
-        <label class="fl">Mật khẩu</label>
-        <div class="pw-wrap">
-          <input class="fi" id="lPw" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password">
-          <div class="pw-eye" id="pwEye">${ico(P.eye, 16)}</div>
-        </div>
       </div>
       <button class="btn bp blg" id="loginBtn">
         ${ico(P.lock, 16, '#fff')} Đăng nhập
@@ -484,22 +477,8 @@ function bindLogin() {
   document.getElementById('loginBtn')?.addEventListener('click', doLogin);
 
   // Enter key
-  document.getElementById('lPw')?.addEventListener('keydown', e => {
+  document.getElementById('lEmail')?.addEventListener('keydown', e => {
     if (e.key === 'Enter') doLogin();
-  });
-
-  // Password toggle
-  document.getElementById('pwEye')?.addEventListener('click', () => {
-    const inp = document.getElementById('lPw');
-    const eye = document.getElementById('pwEye');
-    if (!inp) return;
-    if (inp.type === 'password') {
-      inp.type = 'text';
-      eye.innerHTML = ico(P.eyeoff, 16);
-    } else {
-      inp.type = 'password';
-      eye.innerHTML = ico(P.eye, 16);
-    }
   });
 
   // Quick select accounts
@@ -507,9 +486,7 @@ function bindLogin() {
     el.addEventListener('click', () => {
       const email = el.dataset.email;
       const emailInp = document.getElementById('lEmail');
-      const pwInp = document.getElementById('lPw');
       if (emailInp) emailInp.value = email;
-      if (pwInp) pwInp.value = '12345@hn';
       doLogin();
     });
   });
@@ -531,17 +508,16 @@ function bindLogin() {
 
 function doLogin() {
   const email = (document.getElementById('lEmail')?.value || '').trim().toLowerCase();
-  const pw    = (document.getElementById('lPw')?.value || '').trim();
   const errEl = document.getElementById('lErr');
 
-  if (!email || !pw) {
-    if (errEl) { document.getElementById('lErrMsg').textContent = 'Nhập đầy đủ email và mật khẩu'; errEl.classList.add('show'); }
+  if (!email) {
+    if (errEl) { document.getElementById('lErrMsg').textContent = 'Nhập email'; errEl.classList.add('show'); }
     return;
   }
 
-  const user = USER_LIST.find(u => u.email.toLowerCase() === email && u.pw === pw);
+  const user = USER_LIST.find(u => u.email.toLowerCase() === email);
   if (!user) {
-    if (errEl) { document.getElementById('lErrMsg').textContent = 'Sai email hoặc mật khẩu'; errEl.classList.add('show'); }
+    if (errEl) { document.getElementById('lErrMsg').textContent = 'Email không có trong danh sách'; errEl.classList.add('show'); }
     return;
   }
 

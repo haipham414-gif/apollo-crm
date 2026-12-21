@@ -10,7 +10,7 @@ Dự án gồm **hai ứng dụng web độc lập**, mỗi cái là một file 
 | File | `dashboard/apollo-mb-dashboard.html` | `Apollo_CRM_Pro_v4 (1).html` |
 | Dữ liệu lấy từ | File Excel trên Google Drive (BẢNG KÊ, DSMT, Doanh Số 2025) | Nhập tay trên điện thoại, đồng bộ với Google Sheets |
 | Lưu ở đâu | Kho dữ liệu của artifact trong Claude (hoặc trình duyệt nếu mở ngoài Claude) | Bộ nhớ trình duyệt của từng máy (localStorage) |
-| Trạng thái | Đang dùng, cập nhật thường xuyên | Bản tải lên ngày 16/03/2026, chưa sửa |
+| Trạng thái | Đang dùng, cập nhật thường xuyên | Bản tải lên ngày 16/03/2026; 21/12/2026 đã bỏ mật khẩu khỏi file |
 
 Hai ứng dụng **chưa nối dữ liệu với nhau**.
 
@@ -119,7 +119,7 @@ App dạng di động: thanh menu dưới có 5 màn hình, chủ đạo màu t�
 
 | Màn hình | Chức năng |
 |---|---|
-| **Đăng nhập** | Email + mật khẩu. Danh sách tài khoản viết sẵn trong code: 10 người, 2 team (Team Hải, Team Thắng), vai trò Admin / Team Leader / KD, mỗi người phụ trách một số tỉnh |
+| **Đăng nhập** | Nhập email hoặc bấm chọn nhanh tên trong danh sách, không cần mật khẩu (đã bỏ mật khẩu ngày 21/12/2026). Danh sách tài khoản viết sẵn trong code: 10 người, 2 team (Team Hải, Team Thắng), vai trò Admin / Team Leader / KD, mỗi người phụ trách một số tỉnh |
 | **Dashboard** | Doanh số Apollo tháng này cộng từ nhật ký, % so với target, biểu đồ 6 tháng, số khách HOT / WARM / COLD |
 | **Khách hàng** | Tìm theo tên / tỉnh / SĐT / mã; lọc HOT-WARM-COLD; 30 khách mỗi trang; thêm / sửa khách; cảnh báo khách có thể trùng (tên gần giống hoặc trùng SĐT); mã khách tự tăng `KH-0001` |
 | **Nhật ký** | Ghi mỗi lần làm việc: hình thức (Gọi điện / Trực tiếp / Online / Zalo), doanh số Apollo, mã hàng, giá, mã thay thế, đối thủ và giá đối thủ, mẫu tặng, kết quả; check-in GPS |
@@ -141,7 +141,7 @@ App dạng di động: thanh menu dưới có 5 màn hình, chủ đạo màu t�
 
 **Hạn chế hiện tại**
 - Target trên màn hình Dashboard đang để cố định 7.200 thùng trong code, có ghi chú "sẽ lấy từ Sheets sau".
-- Việc kiểm tra mật khẩu chỉ diễn ra trên trình duyệt. Ai có file đều đọc được danh sách tài khoản, nên lớp đăng nhập này **không thực sự bảo vệ** dữ liệu (xem mục dưới).
+- Đăng nhập chỉ cần email, nên ai có file cũng vào được tài khoản bất kỳ. Trước khi bỏ mật khẩu cũng vậy, vì nút chọn nhanh tự điền sẵn mật khẩu. Muốn bảo vệ thật thì phải kiểm tra đăng nhập ở phía máy chủ (xem mục dưới).
 - Cần mạng để tải bản đồ, font chữ và thư viện bản đồ Leaflet.
 
 ---
@@ -149,7 +149,7 @@ App dạng di động: thanh menu dưới có 5 màn hình, chủ đạo màu t�
 ## ⚠️ Cần xử lý: bảo mật
 
 - Repo nên để **riêng tư (Private)**: GitHub → repo `apollo-crm` → Settings → General → Danger Zone → Change visibility → Private.
-- File CRM đang kiểm tra đăng nhập ngay trên trình duyệt bằng danh sách tài khoản viết trong code. Nên bỏ danh sách này khỏi file và chuyển việc kiểm tra đăng nhập sang phía máy chủ, ví dụ dùng tài khoản Google của công ty.
+- Đã bỏ mật khẩu khỏi file CRM (21/12/2026). Nếu cần đăng nhập có bảo vệ thật, nên chuyển việc kiểm tra đăng nhập sang phía máy chủ, ví dụ dùng tài khoản Google của công ty.
 - Mật khẩu nào từng nằm trong file thì nên đổi, vì lịch sử Git vẫn giữ bản cũ.
 
 Dashboard không chứa số liệu bán hàng trong file. Số liệu nằm ở Drive và kho dữ liệu riêng của artifact. Tuy vậy, mã nguồn dashboard có tên một số đại lý (danh sách gộp tên).
@@ -164,6 +164,7 @@ Dashboard không chứa số liệu bán hàng trong file. Số liệu nằm ở
 | 02/12/2026 | Dựng dashboard kinh doanh Miền Bắc (1 file HTML); lưu dữ liệu 1 lần, thêm chế độ xem cả năm |
 | 04/12/2026 | Giao diện mới; thêm trang Target, Báo cáo, Khách hàng, Nguồn dữ liệu; nhóm hàng theo kênh và theo khách; thẻ Apollo / Foam / Fighting; bảng team đủ cột nhóm hàng; cơ cấu gốc keo |
 | 05/12/2026 | Giao diện tối điểm nhấn cam; tab So sánh năm; từng đại lý × nhóm hàng; ghép khách theo mã QT; gộp tên đại lý; loại Chung Thuyết |
+| 21/12/2026 | Thêm tài liệu tổng quan này; bỏ mật khẩu khỏi app CRM, đăng nhập bằng email |
 
 ---
 
